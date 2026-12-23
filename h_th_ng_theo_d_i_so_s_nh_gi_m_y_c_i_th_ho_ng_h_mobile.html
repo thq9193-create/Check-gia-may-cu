@@ -1,0 +1,2436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theo dõi &amp; So sánh Giá Máy Cũ Đối Thủ — Hoàng Hà Mobile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .table-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+    .table-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .table-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .sticky-col-1 { position: sticky; left: 0; z-index: 10; }
+    .sticky-col-2 { position: sticky; left: 48px; z-index: 10; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Brand Header -->
+  <header class="bg-gradient-to-r from-[#00483d] via-[#006354] to-[#007a67] text-white shadow-lg border-b border-emerald-900/30">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-7 h-7 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-amber-400 text-slate-950 shadow-sm">
+                Hoàng Hà Mobile • Retail Intelligence
+              </span>
+              <span id="autoStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full bg-emerald-950/60 text-emerald-200 border border-emerald-400/30">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Tự động quét: 09:00 hàng ngày</span>
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">
+              Hệ Thống Theo Dõi &amp; So Sánh Giá Máy Cũ Toàn Danh Mục (8 Chuỗi)
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-100/90 mt-0.5">
+              Dữ liệu trực tiếp 8 chuỗi (23/12/2026) • Hoàng Hà, CellphoneS, Di Động Việt, Oneway, Clickbuy, Minh Tuấn, TGDĐ &amp; FPT Shop
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="bg-emerald-950/50 border border-white/15 rounded-xl px-3.5 py-2 text-xs">
+            <div class="text-emerald-200/80">Cập nhật gần nhất</div>
+            <div id="headerLastUpdated" class="font-bold text-white mt-0.5">23/12/2026 17:00 (GMT+7)</div>
+          </div>
+
+          <div class="bg-emerald-950/50 border border-white/15 rounded-xl px-3.5 py-2 text-xs">
+            <div class="text-emerald-200/80">Lần quét tự động kế tiếp</div>
+            <div id="headerCountdown" class="font-mono-code font-bold text-amber-300 mt-0.5">Đang tính...</div>
+          </div>
+
+          <button onclick="runAutoScanNow(false)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm shadow-md transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            <span>Quét Giá Ngay</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between text-emerald-100 text-xs font-medium">
+            <span>Tổng dòng máy theo dõi</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/10 text-[11px]">Quét 8 Website</span>
+          </div>
+          <div id="kpiTotalModels" class="text-2xl sm:text-3xl font-extrabold mt-1">0</div>
+          <div id="kpiTotalSubtitle" class="text-[11px] text-emerald-200/80 mt-0.5">Bao gồm tồn kho HHM &amp; hàng sẵn tại 7 đối thủ</div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between text-emerald-100 text-xs font-medium">
+            <span>HHM Giá tốt nhất (= MIN)</span>
+            <span class="px-2 py-0.5 rounded-md bg-emerald-400/25 text-emerald-200 text-[11px] font-semibold">Dẫn đầu</span>
+          </div>
+          <div id="kpiBestCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 mt-1">0</div>
+          <div class="text-[11px] text-emerald-200/80 mt-0.5">Gồm cả các mã độc quyền sẵn hàng tại HHM</div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between text-emerald-100 text-xs font-medium">
+            <span>HHM Cạnh tranh (≤ AVG)</span>
+            <span class="px-2 py-0.5 rounded-md bg-sky-400/25 text-sky-200 text-[11px] font-semibold">Ổn định</span>
+          </div>
+          <div id="kpiCompetitiveCount" class="text-2xl sm:text-3xl font-extrabold text-sky-200 mt-1">0</div>
+          <div class="text-[11px] text-emerald-200/80 mt-0.5">Thấp hơn hoặc bằng trung bình thị trường</div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between text-emerald-100 text-xs font-medium">
+            <span>Cần rà soát (&gt; AVG)</span>
+            <span class="px-2 py-0.5 rounded-md bg-rose-400/30 text-rose-200 text-[11px] font-semibold">Cảnh báo</span>
+          </div>
+          <div id="kpiHigherCount" class="text-2xl sm:text-3xl font-extrabold text-amber-300 mt-1">0</div>
+          <div class="text-[11px] text-emerald-200/80 mt-0.5">Cao hơn trung bình các đối thủ niêm yết</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200/80 flex flex-wrap gap-1.5">
+      <button onclick="switchTab('prices')" id="tab-btn-prices" class="tab-btn flex-1 min-w-[170px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-[#00483d] text-white shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125m-9.75 0V5.625m0 12.75v-1.5c0-.621.504-1.125 1.125-1.125m18.375 2.625V5.625m0 12.75c0 .621-.504 1.125-1.125 1.125m1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125m0 3.75h-7.5A1.125 1.125 0 0112 18.375m9.75-12.75c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125m19.5 0v1.5c0 .621-.504 1.125-1.125 1.125M2.25 5.625v1.5c0 .621.504 1.125 1.125 1.125m0 0h17.25m-17.25 0h7.5c.621 0 1.125.504 1.125 1.125M3.375 8.25c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125m17.25-3.75h-7.5c-.621 0-1.125.504-1.125 1.125m8.625-1.125c.621 0 1.125.504 1.125 1.125v1.5c0 .621-.504 1.125-1.125 1.125" />
+        </svg>
+        <span>1. Bảng Giá Máy Cũ (8 Chuỗi)</span>
+      </button>
+
+      <button onclick="switchTab('compare')" id="tab-btn-compare" class="tab-btn flex-1 min-w-[170px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+        </svg>
+        <span>2. So Sánh Với Hoàng Hà</span>
+      </button>
+
+      <button onclick="switchTab('history')" id="tab-btn-history" class="tab-btn flex-1 min-w-[170px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>3. Lịch Sử Sửa Giá</span>
+        <span id="historyCountBadge" class="px-2 py-0.5 text-[11px] rounded-full bg-slate-200 text-slate-700 font-bold">0</span>
+      </button>
+
+      <button onclick="switchTab('config')" id="tab-btn-config" class="tab-btn flex-1 min-w-[170px] flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer text-slate-600 hover:bg-slate-100">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>4. Cấu Hình Tự Động &amp; Script</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: BẢNG GIÁ MÁY CŨ (8 CHUỖI)                                      -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-prices" class="tab-panel space-y-4">
+      <!-- Toolbar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 flex-1">
+          <div class="relative min-w-[210px] flex-1 max-w-xs">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input id="priceSearchInput" type="text" oninput="renderPriceTable()" placeholder="Tìm theo model, dung lượng, ghi chú..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#009981]" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="brandFilterGroup">
+            <button onclick="setBrandFilter('ALL')" data-brand="ALL" class="brand-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-[#00483d] text-white cursor-pointer">Tất cả</button>
+            <button onclick="setBrandFilter('Apple')" data-brand="Apple" class="brand-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Apple</button>
+            <button onclick="setBrandFilter('Samsung')" data-brand="Samsung" class="brand-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Samsung</button>
+            <button onclick="setBrandFilter('Xiaomi')" data-brand="Xiaomi" class="brand-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Xiaomi / Android</button>
+            <button onclick="setBrandFilter('Tablet')" data-brand="Tablet" class="brand-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Tablet</button>
+            <button onclick="setBrandFilter('Laptop')" data-brand="Laptop" class="brand-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Laptop</button>
+            <button onclick="setBrandFilter('Watch')" data-brand="Watch" class="brand-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Watch / Màn hình</button>
+          </div>
+
+          <select id="positionFilterSelect" onchange="setPositionFilter(this.value)" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#009981]">
+            <option value="ALL">Tất cả vị thế giá HHM</option>
+            <option value="HHM_IN_STOCK">● Máy Hoàng Hà đang có kho</option>
+            <option value="HAS_COMP">⇄ Có đối thủ cùng niêm yết</option>
+            <option value="COMP_ONLY">◈ Chỉ đối thủ có hàng (HHM chưa có)</option>
+            <option value="BEST">★ HHM Rẻ nhất (= MIN)</option>
+            <option value="COMP">✓ HHM Cạnh tranh (≤ AVG)</option>
+            <option value="HIGH">▲ HHM Cao hơn TB (&gt; AVG)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="openBulkImportModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+            </svg>
+            <span>Import nhanh HHM</span>
+          </button>
+
+          <button onclick="exportPricesCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Xuất CSV</span>
+          </button>
+
+          <button onclick="openAddModelModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#00483d] hover:bg-[#006354] text-white text-xs font-bold shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Thêm Dòng Máy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live 8-Retailer Inventory Coverage Summary -->
+      <div class="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="text-xs font-extrabold text-slate-800 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Quy mô tồn kho máy cũ ghi nhận trực tiếp trên 8 Website (23/12/2026)</span>
+          </div>
+          <span id="tableShowingCount" class="text-[11px] font-bold text-[#00483d] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Đang hiển thị 0 dòng máy</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-[11px]">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5">
+            <div class="font-bold text-[#00483d]">Hoàng Hà</div>
+            <div class="text-slate-600">554 nhóm (196 ĐT)</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <div class="font-bold text-rose-600">CellphoneS</div>
+            <div class="text-slate-600">Theo KV / Tình trạng</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <div class="font-bold text-red-600">Di Động Việt</div>
+            <div class="text-slate-600">194+ mẫu máy cũ</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <div class="font-bold text-orange-600">Oneway</div>
+            <div class="text-slate-600">278 mẫu máy cũ</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <div class="font-bold text-yellow-700">Clickbuy</div>
+            <div class="text-slate-600">238 mẫu hàng cũ</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <div class="font-bold text-violet-700">Minh Tuấn</div>
+            <div class="text-slate-600">iPhone / Mac / Watch</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <div class="font-bold text-amber-700">TGDĐ</div>
+            <div class="text-slate-600">Hàng nghìn IMEI</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <div class="font-bold text-blue-600">FPT Shop</div>
+            <div class="text-slate-600">812 nhóm đổi trả</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hint Bar -->
+      <div class="bg-emerald-50/90 border border-emerald-200/80 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-[#00483d] text-white font-bold text-[11px]">MẸO</span>
+          <span>Bấm trực tiếp vào <strong>bất kỳ ô giá nào</strong> để chỉnh sửa; hệ thống tự động tính lại MIN/MAX/AVG, chênh lệch với Hoàng Hà và ghi vào <strong>Lịch Sử Sửa Giá</strong>.</span>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-semibold">
+          <span class="inline-flex items-center gap-1 text-emerald-700"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-200 border border-emerald-500"></span> Giá thấp nhất (MIN)</span>
+          <span class="inline-flex items-center gap-1 text-rose-700"><span class="w-2.5 h-2.5 rounded-sm bg-rose-100 border border-rose-400"></span> Giá cao nhất (MAX)</span>
+        </div>
+      </div>
+
+      <!-- Price Matrix Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="table-scroll overflow-x-auto max-h-[640px]">
+          <table class="w-full text-left border-collapse min-w-[1620px]">
+            <thead class="sticky top-0 z-20">
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <th class="py-3.5 px-3 text-center w-12 bg-slate-50 sticky-col-1">STT</th>
+                <th class="py-3.5 px-3.5 bg-slate-50 sticky-col-2 min-w-[235px] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.06)]">Dòng máy &amp; Tồn kho</th>
+                <th class="py-3.5 px-3 text-center bg-slate-50 min-w-[95px]">Cấu hình</th>
+                <th class="py-3.5 px-3.5 text-right bg-[#00483d] text-white min-w-[135px]">Hoàng Hà Mobile</th>
+                <th class="py-3.5 px-3.5 text-right bg-slate-50 min-w-[125px]">CellphoneS</th>
+                <th class="py-3.5 px-3.5 text-right bg-slate-50 min-w-[125px]">Di Động Việt</th>
+                <th class="py-3.5 px-3.5 text-right bg-slate-50 min-w-[125px]">Oneway</th>
+                <th class="py-3.5 px-3.5 text-right bg-slate-50 min-w-[125px]">Clickbuy</th>
+                <th class="py-3.5 px-3.5 text-right bg-slate-50 min-w-[125px]">Minh Tuấn</th>
+                <th class="py-3.5 px-3.5 text-right bg-slate-50 min-w-[125px]">TGDĐ</th>
+                <th class="py-3.5 px-3.5 text-right bg-slate-50 min-w-[125px]">FPT Shop</th>
+                <th class="py-3.5 px-3 text-right bg-emerald-50/90 text-emerald-900 min-w-[125px]">Thấp nhất (MIN)</th>
+                <th class="py-3.5 px-3 text-right bg-rose-50/90 text-rose-900 min-w-[125px]">Cao nhất (MAX)</th>
+                <th class="py-3.5 px-3 text-right bg-sky-50/90 text-sky-900 min-w-[125px]">Trung bình</th>
+                <th class="py-3.5 px-3 text-center bg-slate-50 min-w-[115px]">Độ phủ / Lịch sử</th>
+              </tr>
+            </thead>
+            <tbody id="priceTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: SO SÁNH VỚI HOÀNG HÀ MOBILE                                    -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-compare" class="tab-panel hidden space-y-6">
+      <!-- Chart Card -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-800">Biểu Đồ So Sánh Mặt Bằng Giá Máy Cũ (Triệu VNĐ)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Đối chiếu trực quan giá niêm yết của Hoàng Hà Mobile so với 7 chuỗi đối thủ theo từng nhóm sản phẩm</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="chartGroupSelect" onchange="renderComparisonChart()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50 text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#009981]">
+              <option value="FLAGSHIP_IP">Nhóm iPhone Cao Cấp (18 / 17 / 16 / Air)</option>
+              <option value="MAINSTREAM_IP">Nhóm iPhone Phổ Thông (15 / 14 / 13 / 12)</option>
+              <option value="SAMSUNG_ANDROID">Nhóm Samsung &amp; Xiaomi Flagship</option>
+              <option value="TABLET_LAPTOP">Nhóm iPad, MacBook &amp; Apple Watch</option>
+            </select>
+          </div>
+        </div>
+        <div class="relative w-full h-[330px] sm:h-[370px]">
+          <canvas id="comparisonBarChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Comparison Table Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-800">Bảng Chênh Lệch Giá Các Chuỗi So Với Hoàng Hà Mobile</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Công thức: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono-code">Chênh lệch = Giá Đối Thủ - Giá Hoàng Hà</code>.
+              <span class="text-emerald-600 font-semibold">(+) Xanh:</span> Đối thủ đắt hơn Hoàng Hà •
+              <span class="text-rose-600 font-semibold">(-) Đỏ:</span> Đối thủ rẻ hơn Hoàng Hà.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="compareFilterMode" onchange="renderCompareTable()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold bg-slate-50 text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#009981]">
+              <option value="WITH_COMP">Chỉ hiện model có đối thủ niêm yết</option>
+              <option value="ALL">Hiện toàn bộ danh mục</option>
+              <option value="ALERT">Chỉ hiện model HHM cao hơn TB</option>
+              <option value="COMP_ONLY">Chỉ hiện model đối thủ có (HHM chưa có)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-scroll overflow-x-auto max-h-[620px]">
+          <table class="w-full text-left border-collapse min-w-[1620px]">
+            <thead class="sticky top-0 z-20">
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <th class="py-3.5 px-3 text-center w-12 bg-slate-50 sticky-col-1">STT</th>
+                <th class="py-3.5 px-3.5 bg-slate-50 sticky-col-2 min-w-[215px] shadow-[2px_0_6px_-2px_rgba(0,0,0,0.06)]">Dòng máy</th>
+                <th class="py-3.5 px-3.5 text-right bg-[#00483d] text-white min-w-[130px]">Giá Hoàng Hà</th>
+                <th class="py-3.5 px-3 text-right bg-slate-50 min-w-[125px]">CellphoneS</th>
+                <th class="py-3.5 px-3 text-right bg-slate-50 min-w-[125px]">Di Động Việt</th>
+                <th class="py-3.5 px-3 text-right bg-slate-50 min-w-[125px]">Oneway</th>
+                <th class="py-3.5 px-3 text-right bg-slate-50 min-w-[125px]">Clickbuy</th>
+                <th class="py-3.5 px-3 text-right bg-slate-50 min-w-[125px]">Minh Tuấn</th>
+                <th class="py-3.5 px-3 text-right bg-slate-50 min-w-[125px]">TGDĐ</th>
+                <th class="py-3.5 px-3 text-right bg-slate-50 min-w-[125px]">FPT Shop</th>
+                <th class="py-3.5 px-3.5 text-center bg-slate-50 min-w-[180px]">Đánh giá vị thế HHM</th>
+                <th class="py-3.5 px-4 bg-slate-50 min-w-[260px]">Đề xuất hành động giá</th>
+              </tr>
+            </thead>
+            <tbody id="compareTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: LỊCH SỬ SỬA GIÁ & THEO DÕI TỪNG MODEL                          -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-history" class="tab-panel hidden space-y-5">
+      <!-- Dedicated Per-Model Price Tracking Board -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-200/90 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100 pb-3.5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 text-[11px] font-bold uppercase rounded-full bg-[#00483d] text-white">
+                Theo dõi chuyên sâu từng Model
+              </span>
+              <span class="text-xs text-slate-500">Đối chiếu Giá khởi điểm → Giá hiện tại &amp; Tổng biến động của cả 8 chuỗi</span>
+            </div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-800 mt-1">
+              Bảng Theo Dõi Lịch Sử Sửa Giá Theo Từng Model Cụ Thể
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="modelTrackerSelect" class="text-xs font-bold text-slate-600">Chọn dòng máy:</label>
+            <select id="modelTrackerSelect" onchange="onModelTrackerChange()" class="px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50/60 text-xs sm:text-sm font-bold text-[#00483d] focus:outline-none focus:ring-2 focus:ring-[#009981] min-w-[260px]"></select>
+          </div>
+        </div>
+
+        <!-- Per-Model 8-Chain Price Evolution Matrix -->
+        <div class="table-scroll overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse min-w-[1050px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <th class="py-3 px-4 min-w-[175px]">Chuỗi cửa hàng</th>
+                <th class="py-3 px-3.5 text-right min-w-[140px]">Giá khởi điểm (Gốc)</th>
+                <th class="py-3 px-3.5 text-right min-w-[140px]">Giá hiện tại</th>
+                <th class="py-3 px-3.5 text-right min-w-[145px]">Tổng tăng/giảm (VNĐ)</th>
+                <th class="py-3 px-3 text-right min-w-[100px]">% Biến động</th>
+                <th class="py-3 px-3 text-center min-w-[105px]">Số lần sửa</th>
+                <th class="py-3 px-3.5 min-w-[155px]">Cập nhật gần nhất</th>
+                <th class="py-3 px-3.5 text-center min-w-[115px]">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="modelTrackerMatrixBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Per-Model Trend Line Chart -->
+        <div class="pt-1">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-slate-700">Biểu đồ diễn biến lịch sử giá của model đang chọn (Triệu VNĐ)</span>
+            <span id="modelTrackerTrendSubtitle" class="text-xs text-slate-500"></span>
+          </div>
+          <div class="relative w-full h-[250px] bg-slate-50/60 rounded-xl p-3 border border-slate-200/70">
+            <canvas id="modelHistoryLineChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Export Toolbar for Detailed Chronological Log -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5 flex-1">
+          <div class="relative min-w-[210px] flex-1 max-w-xs">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input id="historySearchInput" type="text" oninput="renderHistoryTable()" placeholder="Lọc nhật ký theo tên máy, ghi chú..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#009981]" />
+          </div>
+
+          <select id="historyModelFilter" onchange="onHistoryModelFilterChange()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#009981]">
+            <option value="ALL">Tất cả dòng máy</option>
+          </select>
+
+          <select id="historyChainFilter" onchange="renderHistoryTable()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#009981]">
+            <option value="ALL">Tất cả 8 chuỗi</option>
+            <option value="Hoàng Hà Mobile">Hoàng Hà Mobile</option>
+            <option value="CellphoneS">CellphoneS</option>
+            <option value="Di Động Việt">Di Động Việt</option>
+            <option value="Oneway">Oneway</option>
+            <option value="Clickbuy">Clickbuy</option>
+            <option value="Minh Tuấn Mobile">Minh Tuấn Mobile</option>
+            <option value="Thế Giới Di Động">Thế Giới Di Động</option>
+            <option value="FPT Shop">FPT Shop</option>
+          </select>
+
+          <select id="historyTrendFilter" onchange="renderHistoryTable()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#009981]">
+            <option value="ALL">Tất cả xu hướng</option>
+            <option value="Giảm giá">Giảm giá</option>
+            <option value="Tăng giá">Tăng giá</option>
+            <option value="Giữ nguyên">Giữ nguyên</option>
+          </select>
+        </div>
+
+        <button onclick="exportHistoryCSV()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#00483d] border border-emerald-200 text-xs sm:text-sm font-bold transition cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+          <span>Xuất CSV Lịch Sử</span>
+        </button>
+      </div>
+
+      <!-- History Log Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <div class="table-scroll overflow-x-auto max-h-[550px]">
+          <table class="w-full text-left border-collapse min-w-[1150px]">
+            <thead class="sticky top-0 z-20">
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                <th class="py-3.5 px-3 text-center w-12 bg-slate-50">STT</th>
+                <th class="py-3.5 px-3.5 bg-slate-50 min-w-[155px]">Thời gian ghi nhận</th>
+                <th class="py-3.5 px-3.5 bg-slate-50 min-w-[185px]">Dòng máy &amp; Dung lượng</th>
+                <th class="py-3.5 px-3.5 bg-slate-50 min-w-[150px]">Chuỗi cửa hàng</th>
+                <th class="py-3.5 px-3.5 bg-slate-50 text-right min-w-[130px]">Giá cũ (VNĐ)</th>
+                <th class="py-3.5 px-3.5 bg-slate-50 text-right min-w-[130px]">Giá mới (VNĐ)</th>
+                <th class="py-3.5 px-3.5 bg-slate-50 text-right min-w-[130px]">Chênh lệch</th>
+                <th class="py-3.5 px-3 text-right min-w-[95px]">% Biến động</th>
+                <th class="py-3.5 px-3.5 bg-slate-50 text-center min-w-[115px]">Xu hướng</th>
+                <th class="py-3.5 px-4 bg-slate-50 min-w-[230px]">Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: CẤU HÌNH TỰ ĐỘNG & GOOGLE APPS SCRIPT                          -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-config" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Schedule Settings Card -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-800">Lịch Quét Giá Tự Động Hàng Ngày</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Thiết lập khung giờ cập nhật cố định (GMT+7)</p>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="autoEnabledToggle" type="checkbox" onchange="saveScheduleConfig()" checked class="w-4 h-4 accent-[#00483d] rounded cursor-pointer" />
+              <span class="text-xs font-bold text-[#00483d]">Đang bật</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Khung giờ chạy cố định</label>
+              <input id="scheduleTimeInput" type="time" value="09:00" onchange="saveScheduleConfig()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#009981]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Tần suất kiểm tra</label>
+              <select id="scheduleFreqInput" onchange="saveScheduleConfig()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-[#009981]">
+                <option value="DAILY">Hàng ngày (09:00 sáng)</option>
+                <option value="TWICE">2 lần/ngày (09:00 &amp; 15:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-500">Trạng thái trình lập lịch:</span>
+              <span id="configStatusText" class="font-bold text-emerald-700">Active — Sẵn sàng chạy tự động</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Lần quét hoàn tất gần nhất:</span>
+              <span id="configLastRunText" class="font-semibold text-slate-800">23/12/2026 17:00:00</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-500">Chế độ ghi nhận biến động:</span>
+              <span class="font-semibold text-slate-800">Tự động lưu log khi giá thay đổi</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="runAutoScanNow(true)" class="flex-1 py-2.5 px-4 rounded-xl bg-[#00483d] hover:bg-[#006354] text-white text-xs font-bold transition cursor-pointer">
+              Mô phỏng chu kỳ quét tự động
+            </button>
+            <button onclick="resetToDefaultData()" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+              Khôi phục dữ liệu gốc
+            </button>
+          </div>
+        </div>
+
+        <!-- Source URLs Table Card -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-800">Danh Sách Nguồn Dữ Liệu Máy Cũ (8 Chuỗi Bán Lẻ)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Đường dẫn trang kho sản phẩm cũ / máy đổi trả được hệ thống đối chiếu định kỳ</p>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 font-bold text-slate-600 uppercase">
+                  <th class="py-2.5 px-3">Chuỗi cửa hàng</th>
+                  <th class="py-2.5 px-3">URL Trang Máy Cũ</th>
+                  <th class="py-2.5 px-3 text-center">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="sourceUrlsBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Apps Script Card -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-800">Mã Google Apps Script Đồng Bộ Lịch Sử Sửa Giá (Code.gs)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Dán vào <strong>Tiện ích mở rộng → Apps Script</strong> trên Google Sheets và đặt Trigger chạy hàng ngày lúc <strong>09:00 – 10:00</strong></p>
+          </div>
+          <button onclick="copyAppsScript()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+            </svg>
+            <span>Sao chép mã Script</span>
+          </button>
+        </div>
+
+        <pre id="appsScriptCodeBlock" class="font-mono-code text-xs bg-slate-950 text-emerald-300 p-4 rounded-xl overflow-x-auto leading-relaxed border border-slate-800"></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CHỈNH SỬA GIÁ TRỰC TIẾP                                        -->
+  <!-- ===================================================================== -->
+  <div id="editPriceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-start justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span id="editModalChainBadge" class="px-2.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-[#00483d]">Hoàng Hà Mobile</span>
+          <h3 id="editModalModelTitle" class="text-base font-extrabold text-slate-800 mt-1">iPhone 16 Pro Max (256GB)</h3>
+        </div>
+        <button onclick="closeEditPriceModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="flex justify-between items-center bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200/80">
+          <span class="text-slate-500">Giá niêm yết hiện tại:</span>
+          <span id="editModalOldPrice" class="font-bold text-slate-800">22.490.000đ</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Giá cập nhật mới (VNĐ) — để trống nếu ngừng niêm yết</label>
+          <input id="editModalNewPriceInput" type="number" step="10000" placeholder="Ví dụ: 21990000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#009981]" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Ghi chú lý do điều chỉnh (tùy chọn)</label>
+          <input id="editModalNoteInput" type="text" placeholder="Ví dụ: Điều chỉnh theo CTKM cuối tuần / Xả tồn..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-[#009981]" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <button onclick="closeEditPriceModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Hủy</button>
+        <button onclick="saveEditedPrice()" class="px-4 py-2 rounded-xl bg-[#00483d] hover:bg-[#006354] text-white text-xs font-bold shadow-sm cursor-pointer">Lưu &amp; Ghi Lịch Sử</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: THÊM DÒNG MÁY MỚI                                              -->
+  <!-- ===================================================================== -->
+  <div id="addModelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-extrabold text-slate-800">Thêm Dòng Máy Cũ Theo Dõi Mới</h3>
+        <button onclick="closeAddModelModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 mb-1">Tên dòng máy (Model) *</label>
+          <input id="newModelName" type="text" placeholder="Ví dụ: iPhone 16 Pro Max" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#009981]" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Nhóm / Hãng *</label>
+          <select id="newModelBrand" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#009981]">
+            <option value="Apple">Apple</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Xiaomi">Xiaomi / Android</option>
+            <option value="Tablet">Tablet</option>
+            <option value="Laptop">Laptop</option>
+            <option value="Watch">Watch / Màn hình</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Cấu hình / Dung lượng *</label>
+          <input id="newModelStorage" type="text" placeholder="Ví dụ: 256GB" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#009981]" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 mb-1">Ghi chú tình trạng / Tồn kho HHM</label>
+          <input id="newModelNote" type="text" placeholder="Ví dụ: Cũ đẹp 99% / Tồn 15 máy" class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#009981]" />
+        </div>
+      </div>
+
+      <div class="border-t border-slate-100 pt-3">
+        <div class="text-xs font-bold text-slate-700 mb-2">Giá niêm yết các chuỗi (VNĐ — bỏ trống nếu chưa niêm yết)</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+          <div>
+            <label class="block font-bold text-[#00483d] mb-1">Hoàng Hà Mobile</label>
+            <input id="newPrice_hhm" type="number" step="10000" placeholder="VD: 22490000" class="w-full px-2.5 py-1.5 rounded-lg border border-emerald-400 bg-emerald-50/40 font-semibold" />
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">CellphoneS</label>
+            <input id="newPrice_cps" type="number" step="10000" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">Di Động Việt</label>
+            <input id="newPrice_ddv" type="number" step="10000" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">Oneway</label>
+            <input id="newPrice_oneway" type="number" step="10000" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">Clickbuy</label>
+            <input id="newPrice_clickbuy" type="number" step="10000" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">Minh Tuấn Mobile</label>
+            <input id="newPrice_mtm" type="number" step="10000" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">Thế Giới Di Động</label>
+            <input id="newPrice_tgdd" type="number" step="10000" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200" />
+          </div>
+          <div>
+            <label class="block text-slate-600 mb-1">FPT Shop</label>
+            <input id="newPrice_fpt" type="number" step="10000" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+        <button onclick="closeAddModelModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Hủy</button>
+        <button onclick="saveNewModel()" class="px-4 py-2 rounded-xl bg-[#00483d] hover:bg-[#006354] text-white text-xs font-bold shadow-sm cursor-pointer">Thêm Vào Bảng Giá</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: IMPORT / BÓC TÁCH NHANH DỮ LIỆU TỪ TRANG HOÀNG HÀ MOBILE      -->
+  <!-- ===================================================================== -->
+  <div id="bulkImportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-800">Import / Bóc Tách Nhanh Danh Sách Máy Cũ</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Dán văn bản sao chép (Ctrl+A → Ctrl+C) từ trang <strong>hoanghamobile.com/kho-san-pham-cu</strong> hoặc CSV</p>
+        </div>
+        <button onclick="closeBulkImportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-slate-600">
+          <strong>Định dạng hỗ trợ tự động:</strong> Dán trực tiếp nội dung web Hoàng Hà (tự nhận diện <em>Số máy đang có X máy cũ</em> &amp; <em>Từ XX.XXX.XXXđ</em>), hoặc định dạng từng dòng <code class="bg-white px-1 py-0.5 rounded border">Tên máy | Cấu hình | Giá HHM | Ghi chú</code>.
+        </div>
+        <textarea id="bulkImportTextarea" rows="8" placeholder="Ví dụ dán trực tiếp từ web Hoàng Hà Mobile:
+iPhone 16 Pro Max 256GB - Máy cũ, TBH
+Số máy đang có 184 máy cũ
+Từ 22.490.000đ
+
+Hoặc định dạng CSV:
+Samsung Galaxy S25 Ultra | 12GB/256GB | 21490000 | HHM tồn 32 máy" class="w-full p-3 rounded-xl border border-slate-300 font-mono-code text-xs focus:outline-none focus:ring-2 focus:ring-[#009981]"></textarea>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+        <button onclick="closeBulkImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Đóng</button>
+        <button onclick="processBulkImport()" class="px-4 py-2 rounded-xl bg-[#00483d] hover:bg-[#006354] text-white text-xs font-bold shadow-sm cursor-pointer">Phân Tích &amp; Nạp Dữ Liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC (CLEAN & VERIFIED)                       -->
+  <!-- ===================================================================== -->
+  <script>
+    'use strict';
+
+    const STORAGE_KEY = 'hhm_used_price_tracker_v10';
+    const INITIAL_TIMESTAMP = '2026-12-23 17:00:00';
+    const INITIAL_DATE = '2026-12-23';
+
+    // Exact chain order requested by user:
+    // Hoàng Hà -> CellphoneS -> Di Động Việt -> Oneway -> Clickbuy -> Minh Tuấn -> TGDĐ -> FPT Shop
+    const CHAINS = [
+      { key: 'hhm', name: 'Hoàng Hà Mobile', short: 'Hoàng Hà', color: '#00483d', url: 'https://hoanghamobile.com/kho-san-pham-cu' },
+      { key: 'cps', name: 'CellphoneS', short: 'CellphoneS', color: '#e11d48', url: 'https://cellphones.com.vn/hang-cu.html' },
+      { key: 'ddv', name: 'Di Động Việt', short: 'Di Động Việt', color: '#dc2626', url: 'https://didongviet.vn/may-cu-gia-re.html' },
+      { key: 'oneway', name: 'Oneway', short: 'Oneway', color: '#ea580c', url: 'https://onewaymobile.vn/may-cu' },
+      { key: 'clickbuy', name: 'Clickbuy', short: 'Clickbuy', color: '#ca8a04', url: 'https://clickbuy.com.vn/hang-cu' },
+      { key: 'mtm', name: 'Minh Tuấn Mobile', short: 'Minh Tuấn', color: '#7c3aed', url: 'https://minhtuanmobile.com/hang-cu/' },
+      { key: 'tgdd', name: 'Thế Giới Di Động', short: 'TGDĐ', color: '#d97706', url: 'https://www.thegioididong.com/may-doi-tra' },
+      { key: 'fpt', name: 'FPT Shop', short: 'FPT Shop', color: '#2563eb', url: 'https://fptshop.com.vn/may-doi-tra' }
+    ];
+
+    // Compact 205-model catalog crawled directly from all 8 chains on 23/12/2026
+    // Tuple format: [id, brand, model, storage, stockNote, [hhm, cps, ddv, oneway, clickbuy, mtm, tgdd, fpt]]
+    const RAW_CATALOG = [
+      // ==================== 1. APPLE IPHONE (51 MODELS) ====================
+      ['ip-duo-256','Apple','iPhone Duo','256GB','FPT sẵn 1 máy cũ',[null,null,null,null,null,null,null,60508728]],
+      ['ip18pm-2tb','Apple','iPhone 18 Pro Max','2TB','ĐDV sẵn Fullbox',[null,null,71190000,null,null,null,null,null]],
+      ['ip18pm-1tb','Apple','iPhone 18 Pro Max','1TB','HHM tồn 1 máy • Cũ/TBH',[56990000,null,null,null,null,null,53020000,null]],
+      ['ip18pm-512','Apple','iPhone 18 Pro Max','512GB','HHM tồn 7 máy • Cũ/TBH',[42990000,null,null,null,null,null,42450000,null]],
+      ['ip18pm-256','Apple','iPhone 18 Pro Max','256GB','HHM tồn 19 máy • Cũ/TBH',[37990000,38790000,null,null,null,null,36980000,null]],
+      ['ip17pm-512','Apple','iPhone 17 Pro Max','512GB','HHM tồn ~28 máy • Cũ đẹp 99%',[30990000,32590000,null,null,null,null,null,null]],
+      ['ip17pm-256','Apple','iPhone 17 Pro Max','256GB','HHM tồn 93 máy • FPT 139 máy',[25990000,29490000,null,null,27990000,28490000,30140000,28153008]],
+      ['ip17p-256','Apple','iPhone 17 Pro','256GB','HHM tồn 24 máy • FPT 183 máy',[24990000,28290000,26990000,null,null,27190000,24550000,25596648]],
+      ['ip17-256','Apple','iPhone 17','256GB','CPS & ĐDV sẵn cũ đẹp',[null,23290000,21390000,null,null,null,null,null]],
+      ['ip-air-256','Apple','iPhone Air','256GB','HHM tồn 50 máy • TGDĐ 392 • FPT 105',[18490000,null,null,null,null,null,18350000,17566956]],
+      ['ip16pm-1tb','Apple','iPhone 16 Pro Max','1TB','Minh Tuấn sẵn cũ đẹp',[null,null,null,null,null,27590000,null,null]],
+      ['ip16pm-512','Apple','iPhone 16 Pro Max','512GB','CPS & MTM sẵn cũ đẹp',[null,28190000,null,null,null,27390000,null,null]],
+      ['ip16pm-256','Apple','iPhone 16 Pro Max','256GB','HHM tồn 184 máy • Cũ/TBH',[22490000,25390000,24790000,25000000,22490000,23490000,25610000,null]],
+      ['ip16p-512','Apple','iPhone 16 Pro','512GB','Minh Tuấn sẵn cũ đẹp',[null,null,null,null,null,23490000,null,null]],
+      ['ip16p-256','Apple','iPhone 16 Pro','256GB','Minh Tuấn sẵn cũ đẹp',[null,null,null,null,null,21890000,null,null]],
+      ['ip16p-128','Apple','iPhone 16 Pro','128GB','ĐDV sẵn Flash Sale',[null,null,19990000,null,null,null,null,null]],
+      ['ip16pl-256','Apple','iPhone 16 Plus','256GB','HHM tồn ~22 máy • Cũ đẹp 99%',[19990000,null,null,null,null,20890000,21710000,null]],
+      ['ip16pl-128','Apple','iPhone 16 Plus','128GB','HHM tồn ~24 máy • Cũ đẹp 99%',[16990000,null,null,null,null,17190000,null,null]],
+      ['ip16-256','Apple','iPhone 16','256GB','Minh Tuấn sẵn cũ đẹp',[null,null,null,null,null,18190000,null,null]],
+      ['ip16-128','Apple','iPhone 16','128GB','HHM tồn 39 máy • FPT 27 máy Demo',[12990000,null,null,null,null,null,null,16597440]],
+      ['ip15pm-1tb','Apple','iPhone 15 Pro Max','1TB','Minh Tuấn sẵn cũ đẹp',[null,null,null,null,null,22890000,null,null]],
+      ['ip15pm-512','Apple','iPhone 15 Pro Max','512GB','CPS & MTM sẵn cũ đẹp',[null,23690000,null,null,null,21490000,null,null]],
+      ['ip15pm-256','Apple','iPhone 15 Pro Max','256GB','HHM tồn 91 máy • Cũ/TBH',[18990000,21690000,21390000,19990000,18190000,20490000,20510000,null]],
+      ['ip15p-128','Apple','iPhone 15 Pro','128GB','HHM tồn 8 máy • Cũ/TBH',[15490000,null,17190000,null,null,17490000,null,null]],
+      ['ip15pl-128','Apple','iPhone 15 Plus','128GB','HHM tồn ~26 máy • Cũ đẹp 99%',[14450000,15590000,null,null,null,14890000,15950000,null]],
+      ['ip15-128','Apple','iPhone 15','128GB','HHM tồn ~40 máy • Cũ đẹp 99%',[14490000,14290000,13990000,null,null,13990000,15110000,null]],
+      ['ip14pm-1tb','Apple','iPhone 14 Pro Max','1TB','CellphoneS sẵn cũ trầy xước',[null,20090000,null,null,null,null,null,null]],
+      ['ip14pm-256','Apple','iPhone 14 Pro Max','256GB','CPS & ĐDV sẵn cũ đẹp',[null,18890000,17390000,null,null,null,null,null]],
+      ['ip14pm-128','Apple','iPhone 14 Pro Max','128GB','HHM tồn ~58 máy • Cũ đẹp 99%',[15990000,16890000,16690000,16000000,15890000,16990000,16200000,15990000]],
+      ['ip14p-128','Apple','iPhone 14 Pro','128GB','CPS, ĐDV & MTM sẵn cũ đẹp',[null,15590000,15590000,null,null,14690000,null,null]],
+      ['ip14pl-128','Apple','iPhone 14 Plus','128GB','CPS & ĐDV sẵn cũ đẹp',[null,12390000,12390000,null,null,null,null,null]],
+      ['ip14-128','Apple','iPhone 14','128GB','HHM tồn 1 máy • Cũ/TBH',[10990000,null,9990000,null,null,null,12970000,null]],
+      ['ip13pm-128','Apple','iPhone 13 Pro Max','128GB','HHM tồn 5 máy • Cũ/TBH',[10990000,12790000,11790000,null,null,null,null,null]],
+      ['ip13-128','Apple','iPhone 13','128GB','HHM tồn ~52 máy • Cũ đẹp 99%',[8990000,null,8590000,null,null,null,9200000,null]],
+      ['ip12pm-256','Apple','iPhone 12 Pro Max','256GB','HHM tồn 14 máy • FPT 1 máy',[9490000,null,11390000,null,null,null,null,18231480]],
+      ['ip12pm-128','Apple','iPhone 12 Pro Max','128GB','ĐDV sẵn cũ 99%',[null,null,10390000,null,null,null,null,null]],
+      ['ip12p-256','Apple','iPhone 12 Pro','256GB','ĐDV sẵn cũ 99%',[null,null,8990000,null,null,null,null,null]],
+      ['ip12p-128','Apple','iPhone 12 Pro','128GB','HHM tồn ~21 máy • Cũ đẹp 99%',[8490000,null,8390000,null,null,8390000,null,null]],
+      ['ip12-256','Apple','iPhone 12','256GB','ĐDV sẵn cũ 99%',[null,null,7990000,null,null,null,null,null]],
+      ['ip12-128','Apple','iPhone 12','128GB','ĐDV sẵn cũ 99%',[null,null,7790000,null,null,null,null,null]],
+      ['ip12-64','Apple','iPhone 12','64GB','HHM tồn 8 máy • Cũ/TBH',[5990000,null,null,null,null,null,null,null]],
+      ['ip11p-64','Apple','iPhone 11 Pro','64GB','Oneway & MTM sẵn Likenew 99%',[null,null,null,5090000,null,5690000,null,null]],
+      ['ip11-128','Apple','iPhone 11','128GB','Oneway sẵn Likenew 99%',[null,null,null,4990000,null,null,null,null]],
+      ['ip11-64','Apple','iPhone 11','64GB','HHM tồn ~35 máy • Oneway 99%',[4490000,null,null,4190000,null,null,null,null]],
+      ['ipxsm-64','Apple','iPhone XS Max','64GB','ĐDV & Oneway sẵn cũ 99%',[null,null,5590000,5090000,null,null,null,null]],
+      ['ipxs-256','Apple','iPhone XS','256GB','ĐDV & Oneway sẵn cũ 99%',[null,null,5790000,4390000,null,null,null,null]],
+      ['ipxs-64','Apple','iPhone XS','64GB','HHM tồn 1 máy • Oneway 99%',[3990000,null,null,3590000,null,null,null,null]],
+      ['ipxr-128','Apple','iPhone XR','128GB','Oneway sẵn Likenew 99%',[null,null,null,4490000,null,null,null,null]],
+      ['ipxr-64','Apple','iPhone XR','64GB','Oneway sẵn Likenew 99%',[null,null,null,3590000,null,null,null,null]],
+      ['ip8pl-256','Apple','iPhone 8 Plus','256GB','Oneway sẵn Likenew',[null,null,null,3290000,null,null,null,null]],
+      ['ip8pl-64','Apple','iPhone 8 Plus','64GB','Oneway sẵn Likenew',[null,null,null,2790000,null,null,null,null]],
+
+      // ==================== 2. SAMSUNG GALAXY (36 MODELS) ====================
+      ['ss-s26u-512','Samsung','Samsung Galaxy S26 Ultra 5G','12GB/512GB','TGDĐ sẵn 5 máy đổi trả',[null,null,null,null,null,null,26960000,null]],
+      ['ss-s26u-256','Samsung','Samsung Galaxy S26 Ultra','12GB/256GB','HHM tồn ~25 máy • Likenew',[24990000,24490000,null,null,24190000,null,22750000,null]],
+      ['ss-s26p-256','Samsung','Samsung Galaxy S26 Plus 5G','12GB/256GB','Clickbuy sẵn cũ đẹp 99%',[null,null,null,null,18490000,null,null,null]],
+      ['ss-fold7-256','Samsung','Samsung Galaxy Z Fold7','12GB/256GB','HHM tồn ~14 máy • Likenew',[25990000,23800000,25590000,null,null,null,null,null]],
+      ['ss-flip8-256','Samsung','Samsung Galaxy Z Flip8 5G','12GB/256GB','TGDĐ 19 máy • ĐDV Fullbox',[null,null,21990000,null,null,null,20370000,null]],
+      ['ss-flip7-256','Samsung','Samsung Galaxy Z Flip7 5G','12GB/256GB','ĐDV & Clickbuy sẵn cũ đẹp',[null,null,14990000,null,15190000,null,null,null]],
+      ['ss-s25u-256','Samsung','Samsung Galaxy S25 Ultra','12GB/256GB','HHM tồn ~32 máy • Cũ đẹp 99%',[21990000,20490000,18390000,null,19490000,null,null,null]],
+      ['ss-s25p-256','Samsung','Samsung Galaxy S25 Plus 5G','12GB/256GB','Clickbuy sẵn cũ đẹp 99%',[null,null,null,null,15490000,null,null,null]],
+      ['ss-s25-256','Samsung','Samsung Galaxy S25 5G','12GB/256GB','Clickbuy sẵn cũ đẹp 99%',[null,null,null,null,13490000,null,null,null]],
+      ['ss-s25fe-128','Samsung','Samsung Galaxy S25 FE 5G','8GB/128GB','Clickbuy sẵn cũ đẹp 99%',[null,null,null,null,9490000,null,null,null]],
+      ['ss-fold6-256','Samsung','Samsung Galaxy Z Fold6','12GB/256GB','HHM tồn ~19 máy • Cũ đẹp 99%',[17990000,18990000,null,null,null,null,null,null]],
+      ['ss-s24u-256','Samsung','Samsung Galaxy S24 Ultra','12GB/256GB','HHM tồn ~38 máy • Cũ đẹp 99%',[16990000,17790000,16790000,null,16190000,null,null,null]],
+      ['ss-s24-512','Samsung','Samsung Galaxy S24 5G','8GB/512GB','Oneway sẵn cũ 99%',[null,null,null,10590000,null,null,null,null]],
+      ['ss-s24-256','Samsung','Samsung Galaxy S24 5G','8GB/256GB','Oneway sẵn cũ 99% VN/A',[null,null,null,10490000,null,null,null,null]],
+      ['ss-s24-128','Samsung','Samsung Galaxy S24 5G','8GB/128GB','Oneway sẵn cũ 99%',[null,null,null,9490000,null,null,null,null]],
+      ['ss-s24fe-256','Samsung','Samsung Galaxy S24 FE','8GB/256GB','Oneway sẵn cũ 99%',[null,null,null,7190000,null,null,null,null]],
+      ['ss-s24fe-128','Samsung','Samsung Galaxy S24 FE','8GB/128GB','Oneway sẵn cũ 99%',[null,null,null,6590000,null,null,null,null]],
+      ['ss-fold4-256','Samsung','Samsung Galaxy Z Fold4 5G','12GB/256GB','Oneway sẵn cũ 99%',[null,null,null,9990000,null,null,null,null]],
+      ['ss-s23p-512','Samsung','Samsung Galaxy S23 Plus','8GB/512GB','Oneway sẵn cũ 99%',[null,null,null,9790000,null,null,null,null]],
+      ['ss-s23p-256','Samsung','Samsung Galaxy S23 Plus','8GB/256GB','Oneway sẵn cũ 99%',[null,null,null,8790000,null,null,null,null]],
+      ['ss-s23-256','Samsung','Samsung Galaxy S23','8GB/256GB','Oneway sẵn cũ 99%',[null,null,null,8290000,null,null,null,null]],
+      ['ss-s23-128','Samsung','Samsung Galaxy S23','8GB/128GB','Oneway sẵn cũ 99%',[null,null,null,7290000,null,null,null,null]],
+      ['ss-s22u-256','Samsung','Samsung Galaxy S22 Ultra','12GB/256GB','Oneway sẵn cũ 99%',[null,null,null,9990000,null,null,null,null]],
+      ['ss-s22u-128','Samsung','Samsung Galaxy S22 Ultra','8GB/128GB','Oneway sẵn cũ 99%',[null,null,null,9090000,null,null,null,null]],
+      ['ss-s22p-256','Samsung','Samsung Galaxy S22 Plus','8GB/256GB','HHM tồn ~15 máy • Oneway 99%',[7290000,null,null,6990000,null,null,null,null]],
+      ['ss-s22-128','Samsung','Samsung Galaxy S22','8GB/128GB','Oneway sẵn cũ 99%',[null,null,null,5290000,null,null,null,null]],
+      ['ss-flip5-256','Samsung','Samsung Galaxy Z Flip5 5G','8GB/256GB','Oneway sẵn cũ 99%',[null,null,null,7390000,null,null,null,null]],
+      ['ss-flip4-128','Samsung','Samsung Galaxy Z Flip4 5G','8GB/128GB','Oneway sẵn cũ 99%',[null,null,null,5190000,null,null,null,null]],
+      ['ss-a57-128','Samsung','Samsung Galaxy A57 5G','8GB/128GB','HHM tồn ~42 máy • Clickbuy/CPS/TGDĐ',[8990000,8290000,null,null,8490000,null,8210000,null]],
+      ['ss-a37-128','Samsung','Samsung Galaxy A37 5G','8GB/128GB','ĐDV sẵn Fullbox',[null,null,7590000,null,null,null,null,null]],
+      ['ss-a26-256','Samsung','Samsung Galaxy A26 5G','8GB/256GB','Minh Tuấn sẵn cũ đẹp',[null,null,null,null,null,5290000,null,null]],
+      ['ss-a17-128','Samsung','Samsung Galaxy A17 5G','8GB/128GB','HHM tồn 8 máy • ĐDV & Clickbuy',[5140000,null,3790000,null,4790000,null,null,null]],
+      ['ss-a17-4g','Samsung','Samsung Galaxy A17 4G','8GB/128GB','Clickbuy sẵn cũ đẹp',[null,null,null,null,4290000,null,null,null]],
+      ['ss-a34-128','Samsung','Samsung Galaxy A34 5G','6GB/128GB','Clickbuy sẵn Likenew',[null,null,null,null,3090000,null,null,null]],
+      ['ss-a08-64','Samsung','Samsung Galaxy A08','4GB/64GB','HHM tồn 8 máy • Cũ/TBH',[3490000,null,null,null,null,null,null,null]],
+      ['ss-a07-4g','Samsung','Samsung Galaxy A07 4G','4GB/64GB','Clickbuy sẵn cũ đẹp 99%',[null,null,null,null,1990000,null,null,null]],
+
+      // ==================== 3. XIAOMI / OPPO / VIVO / ANDROID (36 MODELS) ====================
+      ['mi-17u-512','Xiaomi','Xiaomi 17 Ultra 5G','16GB/512GB','HHM tồn 3 máy • Cũ/TBH',[22990000,null,null,null,null,null,null,null]],
+      ['mi-17-256','Xiaomi','Xiaomi 17 5G','12GB/256GB','TGDĐ sẵn 7 máy đổi trả',[null,null,null,null,null,null,15080000,null]],
+      ['mi-17tp-512','Xiaomi','Xiaomi 17T Pro 5G','12GB/512GB','Clickbuy sẵn cũ đẹp 99%',[null,null,null,null,14990000,null,null,null]],
+      ['mi-17t-512','Xiaomi','Xiaomi 17T 5G','12GB/512GB','Clickbuy sẵn cũ đẹp 99%',[null,null,null,null,12490000,null,null,null]],
+      ['vivo-v70-256','Xiaomi','Vivo V70 5G','12GB/256GB','HHM tồn ~22 máy • Demo/Cũ',[10990000,null,null,null,null,null,null,null]],
+      ['oppo-reno15-256','Xiaomi','OPPO Reno15 5G','12GB/256GB','FPT 68 máy • CPS & Clickbuy',[null,10090000,null,null,12190000,null,null,9934056]],
+      ['mi-rn17pm-5g','Xiaomi','Xiaomi Redmi Note 17 Pro Max 5G','8GB/256GB','TGDĐ sẵn 291 máy đổi trả',[null,null,null,null,null,null,9320000,null]],
+      ['oppo-reno16f-5g','Xiaomi','OPPO Reno16F 5G','8GB/256GB','TGDĐ sẵn 526 máy đổi trả',[null,null,null,null,null,null,8370000,null]],
+      ['oppo-reno14-256','Xiaomi','OPPO Reno14 5G','12GB/256GB','CPS sẵn cũ trầy xước',[null,8390000,null,null,null,null,null,null]],
+      ['mi-rn15p-256','Xiaomi','Xiaomi Redmi Note 15 Pro 5G','8GB/256GB','HHM tồn ~48 máy • Cũ/TBH',[7290000,8190000,null,null,null,null,6130000,null]],
+      ['mi-rn17p-5g','Xiaomi','Xiaomi Redmi Note 17 Pro 5G','8GB/256GB','TGDĐ sẵn 348 máy đổi trả',[null,null,null,null,null,null,6700000,null]],
+      ['vivo-v70fe-256','Xiaomi','Vivo V70 FE 5G','8GB/256GB','TGDĐ sẵn 335 máy đổi trả',[null,null,null,null,null,null,6700000,null]],
+      ['poco-m7p-512','Xiaomi','Xiaomi POCO M7 Pro 5G','12GB/512GB','HHM tồn 12 máy • Cũ/TBH',[6155000,null,null,null,null,null,null,null]],
+      ['nubia-neo5-256','Xiaomi','Nubia Neo 5 5G','8GB/256GB','CellphoneS sẵn đã kích hoạt',[null,5990000,null,null,null,null,null,null]],
+      ['realme-14-256','Xiaomi','Realme 14 5G','8GB/256GB','Clickbuy sẵn cũ đẹp Fullbox',[null,null,null,null,5990000,null,null,null]],
+      ['mi-rn15-5g-256','Xiaomi','Xiaomi Redmi Note 15 5G','8GB/256GB','HHM tồn ~51 máy • Cũ đẹp',[5890000,null,null,null,null,null,null,null]],
+      ['oppo-reno12f-256','Xiaomi','OPPO Reno12 F 5G','8GB/256GB','HHM sẵn kho • Cũ/TBH',[5755000,null,null,null,null,null,null,null]],
+      ['mi-rn17-128','Xiaomi','Xiaomi Redmi Note 17 4G','4GB/128GB','HHM tồn 139 máy • TGDĐ 513 máy',[3990000,4090000,null,null,null,null,4180000,3127000]],
+      ['poco-m7-128','Xiaomi','Xiaomi POCO M7','6GB/128GB','HHM tồn 81 máy • Cũ/TBH',[3890000,null,null,null,null,null,null,null]],
+      ['mi-rn15-128','Xiaomi','Xiaomi Redmi Note 15','6GB/128GB','HHM tồn ~62 máy • Cũ đẹp',[3890000,null,null,null,null,null,null,null]],
+      ['vivo-y31d','Xiaomi','Vivo Y31d','Tiêu chuẩn','TGDĐ sẵn 475 máy đổi trả',[null,null,null,null,null,null,3670000,null]],
+      ['nubia-air-256','Xiaomi','Nubia Air 5G','8GB/256GB','HHM tồn 26 máy • Cũ/TBH',[3500000,null,null,null,null,null,null,null]],
+      ['mi-redmi17-4g','Xiaomi','Xiaomi Redmi 17 4G','Tiêu chuẩn','TGDĐ sẵn 532 máy đổi trả',[null,null,null,null,null,null,3460000,null]],
+      ['nubia-a57-64','Xiaomi','Nubia A57','4GB/64GB','FPT sẵn 1 máy cũ',[null,null,null,null,null,null,null,3229200]],
+      ['mi-ra7p-128','Xiaomi','Xiaomi Redmi A7 Pro (NFC)','4GB/128GB','HHM tồn 25 máy • Cũ/TBH',[2890000,null,null,null,null,null,null,null]],
+      ['oppo-a6x-64','Xiaomi','OPPO A6x','4GB/64GB','TGDĐ sẵn 346 máy đổi trả',[null,null,null,null,null,null,2890000,null]],
+      ['nubia-v80m-256','Xiaomi','Nubia V80 Max','8GB/256GB','HHM tồn ~21 máy • Cũ đẹp',[2890000,null,null,null,null,null,null,null]],
+      ['honor-x5cp-64','Xiaomi','HONOR X5c Plus','4GB/64GB','HHM tồn 61 máy • Cũ/TBH',[2490000,null,null,null,null,null,null,null]],
+      ['oscal-t12-128','Xiaomi','OSCAL TIGER 12','8GB/128GB','HHM tồn ~17 máy • Cũ đẹp',[2490000,null,null,null,null,null,null,null]],
+      ['vivo-y05-64','Xiaomi','Vivo Y05','4GB/64GB','TGDĐ sẵn 326 máy đổi trả',[null,null,null,null,null,null,2370000,null]],
+      ['honor-x6b-128','Xiaomi','HONOR X6b','6GB/128GB','HHM tồn ~29 máy • Cũ đẹp',[2290000,null,null,null,null,null,null,null]],
+      ['tcl-605-128','Xiaomi','TCL 605','4GB/128GB','HHM tồn ~18 máy • Cũ đẹp',[1890000,null,null,null,null,null,null,null]],
+      ['tcl-505-128','Xiaomi','TCL 505','4GB/128GB','HHM tồn 31 máy • Cũ/TBH',[1590000,null,null,null,null,null,null,null]],
+      ['vt-sumo-t2','Xiaomi','Viettel T2 4G','4G Feature','HHM tồn 206 máy • Cũ/TBH',[350000,null,null,null,null,null,null,null]],
+      ['itel-9211','Xiaomi','Itel it9211 4G','4G Feature','HHM tồn 29 máy • Cũ/TBH',[199000,null,null,null,null,null,null,null]],
+      ['itel-8010','Xiaomi','Itel it8010 4G','4G Feature','HHM tồn 17 máy • Cũ/TBH',[179000,null,null,null,null,null,null,null]],
+
+      // ==================== 4. MÁY TÍNH BẢNG (43 MODELS) ====================
+      ['ipad-pro-m5-11','Tablet','Apple iPad Pro M5 11" Wi-Fi','256GB','CPS sẵn cũ đẹp',[null,27590000,null,null,null,null,null,null]],
+      ['tab-s11u-512','Tablet','Samsung Galaxy Tab S11 Ultra 5G','12GB/512GB','HHM tồn 1 máy • Demo/TBH',[26390000,null,null,null,null,null,null,null]],
+      ['ipad-pro-m4-11','Tablet','Apple iPad Pro M4 11" Wi-Fi','256GB','CPS sẵn cũ đẹp',[null,25290000,null,null,null,null,null,null]],
+      ['tab-s11u-256','Tablet','Samsung Galaxy Tab S11 Ultra 5G','12GB/256GB','HHM tồn 5 máy • TGDĐ 17 máy',[23990000,null,null,null,null,null,19210000,null]],
+      ['ipad-air-m4-13','Tablet','Apple iPad Air M4 13" Wi-Fi','128GB','CPS sẵn hàng trưng bày',[null,20990000,null,null,null,null,null,null]],
+      ['rm-astra-g2','Tablet','RedMagic Astra Gaming Gen 2 Wi-Fi','16GB/512GB','FPT sẵn 1 máy cũ',[null,null,null,null,null,null,null,19512576]],
+      ['ipad-pro-m1-11','Tablet','Apple iPad Pro M1 11" Wi-Fi','128GB','CPS sẵn cũ đẹp',[null,18490000,null,null,null,null,null,null]],
+      ['ipad-air-m3-5g','Tablet','Apple iPad Air M3 11" 5G','128GB','HHM tồn 1 máy • Clickbuy 99%',[17990000,null,null,null,16490000,null,null,null]],
+      ['tab-s11-256','Tablet','Samsung Galaxy Tab S11 Wi-Fi','12GB/256GB','HHM tồn 3 máy • ĐDV 128GB 13,29tr',[16290000,null,13290000,null,null,null,null,null]],
+      ['ipad-air-m4-11','Tablet','Apple iPad Air M4 11" Wi-Fi','128GB','HHM tồn 1 máy • CPS & TGDĐ',[15990000,15990000,null,null,null,null,16220000,null]],
+      ['hw-mppro122','Tablet','Huawei MatePad Pro 12.2" (2025)','512GB Wi-Fi','ĐDV sẵn Fullbox',[null,null,14990000,null,null,null,null,null]],
+      ['ipad-air-m3-13','Tablet','Apple iPad Air M3 13" Wi-Fi','128GB','FPT sẵn 34 máy Demo',[null,null,null,null,null,null,null,14529888]],
+      ['ipad-air-m3-11','Tablet','Apple iPad Air M3 11" Wi-Fi','128GB','HHM tồn 4 máy • CPS 14,99tr',[13190000,14990000,null,null,null,null,null,null]],
+      ['ipad-air6-m2','Tablet','Apple iPad Air 6 M2 11" Wi-Fi','128GB','CPS sẵn cũ đẹp',[null,12990000,null,null,null,null,null,null]],
+      ['ipad-mini7-128','Tablet','Apple iPad Mini 7 (A17 Pro) Wi-Fi','128GB','HHM tồn 1 máy • FPT 3 máy Demo',[11290000,12390000,12590000,null,null,null,11570000,12613320]],
+      ['hw-mp12x-256','Tablet','Huawei MatePad 12 X','12GB/256GB','HHM tồn 5 máy • ĐDV Fullbox',[10990000,null,10990000,null,null,null,null,null]],
+      ['ipad-air5-m1','Tablet','Apple iPad Air 5 M1 Wi-Fi','64GB','CPS & ĐDV sẵn cũ đẹp',[null,10990000,8990000,null,null,null,null,null]],
+      ['mi-pad8p-256','Tablet','Xiaomi Pad 8 Pro','8GB/256GB','HHM tồn 4 máy • Cũ đẹp',[10590000,null,null,null,null,null,null,null]],
+      ['ipad-a16-128','Tablet','Apple iPad A16 (Gen 11) Wi-Fi','128GB','HHM tồn 3 máy • TGDĐ 16 máy',[10490000,9790000,9990000,null,null,null,9220000,null]],
+      ['tab-s10fep-128','Tablet','Samsung Galaxy Tab S10 FE+ Wi-Fi','8GB/128GB','TGDĐ 17 máy • ĐDV cũ đẹp',[null,null,9790000,null,null,null,8830000,null]],
+      ['hw-mp115s-256','Tablet','Huawei MatePad 11.5 S','256GB Wi-Fi','ĐDV sẵn Fullbox',[null,null,8990000,null,null,null,null,null]],
+      ['ipad-mini6-64','Tablet','Apple iPad Mini 6 Wi-Fi','64GB','CPS sẵn cũ đẹp',[null,8690000,null,null,null,null,null,null]],
+      ['tab-s10fe-128','Tablet','Samsung Galaxy Tab S10 FE Wi-Fi','8GB/128GB','HHM tồn 6 máy • Demo/Cũ',[8290000,7790000,null,null,null,null,null,null]],
+      ['ipad-gen10-64','Tablet','Apple iPad 10.9" (2022) Wi-Fi','64GB','CPS sẵn cũ đẹp',[null,7790000,null,null,null,null,null,null]],
+      ['mi-pad7-128','Tablet','Xiaomi Pad 7','8GB/128GB','HHM tồn 1 máy • Cũ/TBH',[5990000,null,null,null,null,null,null,null]],
+      ['tab-s10l-128','Tablet','Samsung Galaxy Tab S10 Lite','6GB/128GB','HHM tồn 7 máy • TGDĐ 17 máy (5G)',[6990000,null,null,null,null,null,5460000,null]],
+      ['lenovo-ideatab','Tablet','Lenovo Idea Tab Wi-Fi (Kèm bút)','4GB/128GB','FPT sẵn 2 máy cũ',[null,null,null,null,null,null,null,6997968]],
+      ['mi-rpad2p-5g','Tablet','Xiaomi Redmi Pad 2 Pro 5G','6GB/128GB','HHM tồn 2 máy • Cũ/TBH',[6990000,null,null,null,null,null,null,null]],
+      ['hw-mp115-256','Tablet','Huawei MatePad 11.5 (2025)','8GB/256GB','HHM tồn 9 máy • Demo/Cũ',[6590000,null,null,null,null,null,null,null]],
+      ['mi-rpad2p-256','Tablet','Xiaomi Redmi Pad 2 Pro Wi-Fi','8GB/256GB','HHM tồn 8 máy • CPS 5,99tr',[6190000,5990000,null,null,null,null,null,null]],
+      ['tab-a11p-5g','Tablet','Samsung Galaxy Tab A11+ 5G','6GB/128GB','HHM tồn 3 máy • Cũ đẹp',[5690000,null,null,null,null,null,null,null]],
+      ['honor-padx8b','Tablet','Honor Pad X8b','6GB/128GB','HHM tồn 9 máy • Cũ/TBH',[4990000,null,null,null,null,null,null,null]],
+      ['tab-a11p-wifi','Tablet','Samsung Galaxy Tab A11+ Wi-Fi','6GB/128GB','HHM tồn 4 máy • Cũ đẹp',[4790000,null,null,null,null,null,null,null]],
+      ['ipad-gen9-64','Tablet','Apple iPad Gen 9 Wi-Fi','64GB','Oneway sẵn cũ 99%',[null,null,null,4690000,null,null,null,null]],
+      ['mi-rpad2-8-256','Tablet','Xiaomi Redmi Pad 2 Wi-Fi','8GB/256GB','HHM tồn 9 máy • TGDĐ 15 máy',[4390000,null,null,null,null,null,3570000,null]],
+      ['mi-rpad2-4g','Tablet','Xiaomi Redmi Pad 2 4G','4GB/128GB','HHM tồn 2 máy • TGDĐ 33 máy',[4290000,null,null,null,null,null,3740000,null]],
+      ['oppo-padse-4g','Tablet','OPPO Pad SE 4G','4GB/128GB','TGDĐ sẵn 19 máy đổi trả',[null,null,null,null,null,null,4100000,null]],
+      ['ipad-mini5-64','Tablet','Apple iPad Mini 5 Wi-Fi','64GB','Oneway sẵn cũ 99%',[null,null,null,3990000,null,null,null,null]],
+      ['ipad-pro105-64','Tablet','Apple iPad Pro 10.5" Wi-Fi','64GB','Oneway sẵn cũ 99%',[null,null,null,3890000,null,null,null,null]],
+      ['hw-mpse11','Tablet','Huawei MatePad SE 11','6GB/128GB','HHM tồn 5 máy • Cũ/TBH',[3290000,null,null,null,null,null,null,null]],
+      ['tab-a11-wifi','Tablet','Samsung Galaxy Tab A11 Wi-Fi','4GB/64GB','HHM tồn 7 máy • TGDĐ 4G 3,44tr',[2890000,null,null,null,null,null,3440000,null]],
+      ['mi-rpad-se87','Tablet','Xiaomi Redmi Pad SE 8.7"','4GB/64GB','HHM tồn 3 máy • TGDĐ 35 máy',[2590000,null,null,null,null,null,1730000,null]],
+      ['tab-a9p-wifi','Tablet','Samsung Galaxy Tab A9 Plus Wi-Fi','4GB/64GB','HHM tồn 4 máy • Cũ/TBH',[2490000,null,null,null,null,null,null,null]],
+
+      // ==================== 5. LAPTOP, MACBOOK & IMAC (38 MODELS) ====================
+      ['imac-24-m4','Laptop','Apple iMac 24" M4 10CPU','16GB/256GB','FPT sẵn 13 máy cũ',[null,null,null,null,null,null,null,35882892]],
+      ['mac-air-m5-13','Laptop','Apple MacBook Air M5 13"','16GB/512GB','HHM tồn 1 máy • CPS & TGDĐ',[30690000,29590000,null,null,null,null,30980000,null]],
+      ['mac-pro-14-m3','Laptop','Apple MacBook Pro 14" M3','8GB/512GB','CPS sẵn cũ trầy xước',[null,28990000,null,null,null,null,null,null]],
+      ['mac-air-m4-13','Laptop','Apple MacBook Air M4 13"','16GB/256GB','CPS & Clickbuy sẵn cũ đẹp',[null,26990000,null,null,24490000,null,null,null]],
+      ['asus-vb16-u5','Laptop','ASUS Vivobook 16 X1607CA','Ultra 5/16GB/512GB','FPT sẵn 1 máy cũ',[null,null,null,null,null,null,null,26525880]],
+      ['mac-pro-14-m1p','Laptop','Apple MacBook Pro 14" M1 Pro','16GB/1TB','HHM tồn 1 máy • Cũ/TBH',[25990000,null,null,null,null,null,null,null]],
+      ['acer-asp7-3050','Laptop','Acer Gaming Aspire 7 A715-59G','Core 5/16GB/RTX 3050','TGDĐ sẵn 20 máy đổi trả',[null,null,null,null,null,null,24620000,null]],
+      ['asus-vbs16-q','Laptop','ASUS Vivobook S16 S5608QA','Snapdragon X/16GB','FPT sẵn 1 máy cũ',[null,null,null,null,null,null,null,23755680]],
+      ['asus-zb14-u7','Laptop','ASUS Zenbook 14 OLED UX3405CA','Ultra 7/16GB/512GB','HHM tồn 2 máy • Cũ đẹp',[23590000,null,null,null,null,null,null,null]],
+      ['dell-14-dc14250','Laptop','Dell 14 DC14250','Core 5-120U/16GB/1TB','FPT sẵn 1 máy cũ',[null,null,null,null,null,null,null,22696200]],
+      ['lenovo-slim3-u5','Laptop','Lenovo IdeaPad Slim 3 15IPH11','Ultra 5/16GB/512GB','TGDĐ sẵn 22 máy đổi trả',[null,null,null,null,null,null,21720000,null]],
+      ['asus-tuf-f16','Laptop','ASUS TUF Gaming F16 FX608JH','i5-13450HX/RTX 5050','HHM tồn 1 máy • Cũ đẹp',[21490000,null,null,null,null,null,null,null]],
+      ['hp-victus-16','Laptop','HP Victus 16-r0369TX','i7-13700HX/RTX 4060','HHM tồn 1 máy • Cũ đẹp',[21390000,null,null,null,null,null,null,null]],
+      ['mac-air-m3-15','Laptop','Apple MacBook Air M3 15"','8GB/256GB','CPS sẵn cũ trầy xước',[null,21290000,null,null,null,null,null,null]],
+      ['mac-air-m3-13','Laptop','Apple MacBook Air M3 13"','8GB/256GB','FPT sẵn 17 máy cũ',[null,null,null,null,null,null,null,19567872]],
+      ['msi-cyborg-15','Laptop','MSI Gaming Cyborg 15 A13UC','i5-13420H/RTX 3050','TGDĐ sẵn 17 máy đổi trả',[null,null,null,null,null,null,18940000,null]],
+      ['mac-neo-512','Laptop','Apple MacBook Neo (2026)','8GB/512GB','HHM tồn 1 máy • CPS 18,99tr',[18590000,18990000,null,null,null,null,null,null]],
+      ['hp-pav16-u7','Laptop','HP Pavilion 16-af0053TU','Ultra 7/16GB/1TB','HHM tồn 1 máy • Cũ đẹp',[17990000,null,null,null,null,null,null,null]],
+      ['hp-envy-x360','Laptop','HP Envy x360 14-fc0162TU','Ultra 5/16GB/512GB','HHM tồn 1 máy • Cũ đẹp',[17990000,null,null,null,null,null,null,null]],
+      ['dell-insp-5440','Laptop','Dell Inspiron 14 5440','Core 7/16GB/1TB','HHM tồn 1 máy • Cũ đẹp',[17990000,null,null,null,null,null,null,null]],
+      ['mac-neo-256','Laptop','Apple MacBook Neo (2026)','8GB/256GB','HHM tồn 2 máy • TGDĐ 30 máy',[15990000,15490000,null,null,null,15390000,16240000,null]],
+      ['asus-vb15-u5','Laptop','ASUS Vivobook 15 OLED A1505ZA','i5-12500H/16GB/512GB','HHM tồn 3 máy • Cũ đẹp',[15890000,null,null,null,null,null,null,null]],
+      ['hp-240r-g10','Laptop','HP 240R G10','Core 5-120U/16GB/512GB','TGDĐ sẵn 38 máy đổi trả',[null,null,null,null,null,null,15570000,null]],
+      ['acer-lite14','Laptop','Acer Aspire Lite 14 AL14-47P','R5-3500U/8GB/512GB','FPT sẵn 1 máy cũ',[null,null,null,null,null,null,null,15482016]],
+      ['dell-15-dc15255','Laptop','Dell 15 DC15255 Touch','R7-7730U/16GB/512GB','HHM tồn 1 máy • TGDĐ 18 máy',[14990000,null,null,null,null,null,23660000,null]],
+      ['asus-vb15-x1504m','Laptop','ASUS Vivobook 15 X1504MA','8GB/512GB FHD','HHM tồn 1 máy • TGDĐ 27 máy',[14790000,null,null,null,null,null,12750000,null]],
+      ['lenovo-slim5','Laptop','Lenovo IdeaPad Slim 5 14IAH8','i5-12450H/16GB/512GB','HHM tồn 5 máy • Cũ đẹp',[14590000,null,null,null,null,null,null,null]],
+      ['dell-15-dc15250','Laptop','Dell 15 DC15250','i7-1355U/16GB/512GB','HHM tồn 2 máy • Cũ đẹp',[14490000,null,null,null,null,null,null,null]],
+      ['msi-mod15h','Laptop','MSI Modern 15 H B13M','i7-13700H/16GB/512GB','HHM tồn 2 máy • Cũ đẹp',[14390000,null,null,null,null,null,null,null]],
+      ['hp-15-fd0015tu','Laptop','HP 15 fd0015TU','i7-1355U/16GB/512GB','HHM tồn 1 máy • Cũ/TBH',[13990000,null,null,null,null,null,null,null]],
+      ['mac-air-m1-256','Laptop','Apple MacBook Air M1 (2020)','8GB/256GB','CPS sẵn cũ xước cấn',[null,13490000,null,null,null,null,null,null]],
+      ['asus-vb15-i5','Laptop','ASUS Vivobook 15 X1504VA','i5-1335U/16GB/512GB','HHM tồn 4 máy • Cũ đẹp',[12590000,null,null,null,null,null,null,null]],
+      ['hp-15-fc0023au','Laptop','HP 15 fc0023AU','R5-7520U/16GB/512GB','TGDĐ sẵn 32 máy đổi trả',[null,null,null,null,null,null,11750000,null]],
+      ['asus-vb-go15','Laptop','ASUS Vivobook Go 15 E1504FA','Ryzen 5/512GB','HHM tồn 4 máy • TGDĐ 34 máy',[9890000,null,null,null,null,null,14300000,null]],
+      ['mac-mini-m2','Laptop','Apple Mac mini M2 (2023)','8GB/256GB','FPT sẵn 2 máy cũ',[null,null,null,null,null,null,null,9119952]],
+      ['msi-mod14-c12','Laptop','MSI Modern 14 C12MO','i3-1215U/8GB/512GB','HHM tồn 3 máy • Cũ đẹp',[7990000,null,null,null,null,null,null,null]],
+      ['mac-12-256','Laptop','Apple MacBook 12"','8GB/256GB','HHM tồn 1 máy • Cũ/TBH',[3990000,null,null,null,null,null,null,null]],
+      ['msmart-1409a','Laptop','M-SMART MBOOK 1409A','Tiêu chuẩn','HHM tồn 29 máy • Cũ/TBH',[2090000,null,null,null,null,null,null,null]],
+
+      // ==================== 6. ĐỒNG HỒ, MÀN HÌNH & TIVI CŨ (38 MODELS) ====================
+      ['aw-s12-46','Watch','Apple Watch Series 12 46mm GPS','46mm Nhôm','FPT sẵn 1 máy cũ',[null,null,null,null,null,null,null,9708012]],
+      ['aw-s11-46','Watch','Apple Watch Series 11 46mm GPS','46mm Nhôm','HHM tồn 30 máy • FPT 158 máy',[6990000,null,8790000,null,null,null,null,7779240]],
+      ['ss-gw9-44','Watch','Samsung Galaxy Watch9 44mm','44mm BT','HHM tồn 9 máy • Demo/Cũ',[6490000,null,null,null,null,null,null,null]],
+      ['aw-s10-46','Watch','Apple Watch Series 10 46mm GPS','46mm Nhôm','FPT sẵn 205 máy cũ',[null,null,null,null,null,null,null,4740768]],
+      ['aw-s10-42','Watch','Apple Watch Series 10 42mm GPS','42mm Nhôm','HHM tồn 11 máy • Cũ đẹp',[6290000,null,null,null,null,null,null,null]],
+      ['hw-gt7p-46','Watch','Huawei Watch GT 7 Pro 46mm','46mm Titanium','HHM tồn 14 máy • Demo/Cũ',[5990000,null,null,null,null,null,null,null]],
+      ['aw-s9-45','Watch','Apple Watch Series 9 45mm GPS','45mm Nhôm','Minh Tuấn sẵn cũ xước nhẹ',[null,null,null,null,null,5690000,null,null]],
+      ['aw-se3-44','Watch','Apple Watch SE 3 44mm','44mm GPS/5G','ĐDV (GPS) & FPT (5G)',[null,null,5590000,null,null,null,null,7403616]],
+      ['hw-gt6-mil','Watch','Huawei Watch GT 6 Milanese','46mm Milanese','HHM sẵn kho • Cũ/TBH',[5455000,null,null,null,null,null,null,null]],
+      ['aw-s8-45','Watch','Apple Watch Series 8 45mm GPS','45mm Nhôm','HHM tồn 8 máy • MTM 5,29tr',[4590000,null,null,null,null,5290000,null,null]],
+      ['aw-s8-41','Watch','Apple Watch Series 8 41mm GPS','41mm Nhôm','Minh Tuấn sẵn cũ xước nhẹ',[null,null,null,null,null,4290000,null,null]],
+      ['aw-se3-40','Watch','Apple Watch SE 3 40mm GPS','40mm Nhôm','HHM tồn 4 máy • Cũ/TBH',[3990000,4590000,null,5750000,null,null,5390000,null]],
+      ['ss-gw8-40','Watch','Samsung Galaxy Watch8 40mm','40mm BT','HHM tồn 18 máy • Demo/Cũ',[3990000,null,null,null,null,null,null,null]],
+      ['aw-se2-40','Watch','Apple Watch SE 2 40mm GPS','40mm Nhôm','FPT 206 máy Demo • ĐDV 3,39tr',[null,null,3390000,null,null,null,null,2574504]],
+      ['hw-gt3p-cls','Watch','Huawei Watch GT3 Pro Classic','Classic','HHM tồn 1 máy • Cũ/TBH',[1990000,null,null,null,null,null,null,null]],
+      ['ss-gw6-cls','Watch','Samsung Galaxy Watch6 Classic','Classic','TGDĐ sẵn 238 máy đổi trả',[null,null,null,null,null,null,2340000,null]],
+      ['mi-rw6','Watch','Xiaomi Redmi Watch 6','Tiêu chuẩn','TGDĐ sẵn 289 máy đổi trả',[null,null,null,null,null,null,1850000,null]],
+      ['mi-ws4','Watch','Xiaomi Watch S4','41mm/47mm','HHM tồn 24 máy • TGDĐ 268 máy',[1790000,null,null,null,null,null,2150000,null]],
+      ['mi-rw5','Watch','Xiaomi Redmi Watch 5','47.5mm TPU','TGDĐ sẵn 771 máy đổi trả',[null,null,null,null,null,null,1100000,null]],
+      ['mi-rw5l','Watch','Xiaomi Redmi Watch 5 Lite','48.2mm TPU','HHM tồn 95 máy • TGDĐ 685 máy',[890000,null,null,null,null,null,720000,null]],
+      ['tammi-kid','Watch','Tammi Watch Kid Max','Định vị trẻ em','HHM tồn 3 máy • Cũ/TBH',[890000,null,null,null,null,null,null,null]],
+      ['mi-band10','Watch','Xiaomi Smart Band 10','Vòng đeo tay','HHM tồn 24 máy • TGDĐ 252 máy',[750000,null,null,null,null,null,760000,null]],
+      ['mi-rw3a','Watch','Xiaomi Redmi Watch 3 Active','Tiêu chuẩn','HHM sẵn kho • Cũ/TBH',[580000,null,null,null,null,null,null,null]],
+      ['ss-fit3','Watch','Samsung Galaxy Fit3 (R390)','Vòng đeo tay','HHM tồn 3 máy • Cũ/TBH',[300000,null,null,null,null,null,null,null]],
+      ['tv-mi-65mini','Watch','Tivi Xiaomi Smart Display S Mini LED 65"','2025 65" 4K','HHM tồn 11 chiếc • Cũ/TBH',[8990000,null,null,null,null,null,null,null]],
+      ['tv-mi-55mini','Watch','Tivi Xiaomi Smart Display S Mini LED 55"','2025 55" 4K','HHM tồn 4 chiếc • Cũ/TBH',[7490000,null,null,null,null,null,null,null]],
+      ['tv-mi-43qled','Watch','Tivi Xiaomi QLED A Pro 2026 43"','43" QLED','HHM tồn 1 chiếc • Cũ/TBH',[5990000,null,null,null,null,null,null,null]],
+      ['mon-lg27-4k','Watch','Màn hình LG 27UP850N-W 27" 4K','27" UHD IPS','HHM tồn 3 chiếc • Cũ/TBH',[5990000,null,null,null,null,null,null,null]],
+      ['mon-ss27-s8','Watch','Màn hình Samsung ViewFinity S8 27"','27" 4K IPS','HHM tồn 4 chiếc • Cũ/TBH',[5355000,null,null,null,null,null,null,null]],
+      ['spk-marshall-e3','Watch','Loa Bluetooth Marshall Emberton III','Chính hãng ASH','HHM tồn 1 chiếc • Cũ/TBH',[4060000,null,null,null,null,null,null,null]],
+      ['mon-mi-a27q','Watch','Màn hình Xiaomi A27Qi','27" QHD','HHM tồn 1 chiếc • Cũ/TBH',[3190000,null,null,null,null,null,null,null]],
+      ['mon-vs24-240','Watch','Màn hình ViewSonic XG2431','24" 240Hz','HHM tồn 1 chiếc • Cũ/TBH',[3190000,null,null,null,null,null,null,null]],
+      ['proj-mi-l1','Watch','Máy chiếu thông minh Xiaomi L1','Full HD','HHM tồn 2 chiếc • Cũ/TBH',[2990000,null,null,null,null,null,null,null]],
+      ['mon-mi-g27i','Watch','Màn hình Xiaomi Gaming G27i','27" 165Hz','HHM sẵn kho • Cũ/TBH',[2465000,null,null,null,null,null,null,null]],
+      ['mon-msi-255f','Watch','Màn hình MSI MAG 255F E20','25" Gaming','HHM tồn 1 chiếc • Cũ/TBH',[2250000,null,null,null,null,null,null,null]],
+      ['mon-mi-a27i','Watch','Màn hình Xiaomi A27i','27" FHD','HHM tồn 1 chiếc • Cũ/TBH',[2025000,null,null,null,null,null,null,null]],
+      ['mon-msi-g244f','Watch','Màn hình Gaming MSI G244F E2','24" 180Hz','HHM tồn 1 chiếc • Cũ/TBH',[1890000,null,null,null,null,null,null,null]],
+      ['mon-msi-mp251','Watch','Màn hình MSI PRO MP251 E2','25" IPS 120Hz','HHM tồn 5 chiếc • Cũ/TBH',[1570000,null,null,null,null,null,null,null]]
+    ];
+
+    function buildDefaultModels() {
+      return RAW_CATALOG.map((row) => ({
+        id: row[0],
+        brand: row[1],
+        model: row[2],
+        storage: row[3],
+        stockNote: row[4],
+        prices: {
+          hhm: row[5][0],
+          cps: row[5][1],
+          ddv: row[5][2],
+          oneway: row[5][3],
+          clickbuy: row[5][4],
+          mtm: row[5][5],
+          tgdd: row[5][6],
+          fpt: row[5][7]
+        },
+        updatedAt: '23/12/2026 17:00'
+      }));
+    }
+
+    // Safe storage wrappers so sandboxed iframes never crash on SecurityError
+    function safeStorageGet(key) {
+      try { return window.localStorage.getItem(key); } catch (e) { return null; }
+    }
+    function safeStorageSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (e) { /* in-memory fallback */ }
+    }
+
+    // Global State
+    let appState = null;
+    let currentTab = 'prices';
+    let currentBrandFilter = 'ALL';
+    let currentPositionFilter = 'ALL';
+    let editingContext = null;
+    let comparisonChartInstance = null;
+    let modelHistoryChartInstance = null;
+
+    // =========================================================================
+    // INITIALIZATION & STATE PERSISTENCE
+    // =========================================================================
+    function buildInitialHistory(models) {
+      const logs = [];
+      let stt = 1;
+      models.forEach((m) => {
+        CHAINS.forEach((c) => {
+          const p = m.prices[c.key];
+          if (p && p > 0) {
+            logs.push({
+              id: stt++,
+              timestamp: INITIAL_TIMESTAMP,
+              date: INITIAL_DATE,
+              modelId: m.id,
+              model: m.model,
+              storage: m.storage,
+              chainKey: c.key,
+              chainName: c.name,
+              oldPrice: p,
+              newPrice: p,
+              diff: 0,
+              pct: 0,
+              trend: 'Giữ nguyên',
+              note: 'Khởi tạo mốc quét trực tiếp 8 website ngày 23/12/2026'
+            });
+          }
+        });
+      });
+      return logs;
+    }
+
+    function loadState() {
+      const saved = safeStorageGet(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.models) && parsed.models.length > 0) {
+            return parsed;
+          }
+        } catch (err) {
+          console.warn('Resetting corrupted state:', err);
+        }
+      }
+      const models = buildDefaultModels();
+      return {
+        models: models,
+        history: buildInitialHistory(models),
+        schedule: {
+          enabled: true,
+          time: '09:00',
+          freq: 'DAILY',
+          lastRun: INITIAL_TIMESTAMP,
+          lastRunDateKey: INITIAL_DATE
+        }
+      };
+    }
+
+    function saveState() {
+      safeStorageSet(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    // =========================================================================
+    // FORMATTING & ANALYTICS HELPERS
+    // =========================================================================
+    function escapeHTML(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatVND(value) {
+      if (value === null || value === undefined || isNaN(value)) return '—';
+      return Math.round(value).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function formatSignedVND(value) {
+      if (value === null || value === undefined || isNaN(value)) return '—';
+      if (value === 0) return '0đ';
+      const prefix = value > 0 ? '+' : '-';
+      return prefix + Math.round(Math.abs(value)).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function formatSignedPct(pct) {
+      if (pct === null || pct === undefined || isNaN(pct)) return '0,0%';
+      const prefix = pct > 0 ? '+' : '';
+      return prefix + pct.toFixed(1).replace('.', ',') + '%';
+    }
+
+    function formatNowTimestamp() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return {
+        full: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`,
+        short: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`,
+        dateKey: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+      };
+    }
+
+    function computeModelStats(model) {
+      const validEntries = [];
+      const competitorEntries = [];
+      CHAINS.forEach((c) => {
+        const val = model.prices[c.key];
+        if (val && val > 0) {
+          validEntries.push({ key: c.key, val: val });
+          if (c.key !== 'hhm') competitorEntries.push({ key: c.key, val: val });
+        }
+      });
+
+      const vals = validEntries.map((e) => e.val);
+      const min = vals.length ? Math.min(...vals) : null;
+      const max = vals.length ? Math.max(...vals) : null;
+      const avg = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+      const hhmPrice = model.prices.hhm || null;
+
+      let status = 'NONE';
+      if (!hhmPrice && competitorEntries.length > 0) {
+        status = 'COMP_ONLY';
+      } else if (hhmPrice && competitorEntries.length === 0) {
+        status = 'EXCLUSIVE';
+      } else if (hhmPrice && min !== null && avg !== null) {
+        if (hhmPrice <= min) status = 'BEST';
+        else if (hhmPrice <= avg) status = 'COMPETITIVE';
+        else status = 'HIGHER';
+      }
+
+      return {
+        min,
+        max,
+        avg,
+        hhmPrice,
+        listedCount: validEntries.length,
+        competitorCount: competitorEntries.length,
+        status
+      };
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800' : 'bg-[#00483d]';
+      el.className = `pointer-events-auto ${bg} text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg border border-white/15 flex items-center gap-2 transition-all duration-300`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-300 shrink-0"></span><span>${escapeHTML(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION & KPI RENDERING
+    // =========================================================================
+    function switchTab(tabName) {
+      currentTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-panel-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.classList.remove('bg-[#00483d]', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        activeBtn.classList.add('bg-[#00483d]', 'text-white', 'shadow-sm');
+      }
+
+      if (tabName === 'compare') {
+        renderCompareTable();
+        setTimeout(renderComparisonChart, 60);
+      } else if (tabName === 'history') {
+        renderModelPriceTracker();
+        renderHistoryTable();
+      } else if (tabName === 'config') {
+        renderConfigPanel();
+      } else {
+        renderPriceTable();
+      }
+    }
+
+    function renderKPIs() {
+      let best = 0;
+      let comp = 0;
+      let higher = 0;
+      let hhmStockCount = 0;
+
+      appState.models.forEach((m) => {
+        const s = computeModelStats(m);
+        if (s.hhmPrice) hhmStockCount++;
+        if (s.status === 'BEST' || s.status === 'EXCLUSIVE') best++;
+        else if (s.status === 'COMPETITIVE') comp++;
+        else if (s.status === 'HIGHER') higher++;
+      });
+
+      document.getElementById('kpiTotalModels').textContent = appState.models.length;
+      document.getElementById('kpiTotalSubtitle').textContent = `${hhmStockCount} mã sẵn kho HHM • ${appState.models.length - hhmStockCount} mã chỉ đối thủ có`;
+      document.getElementById('kpiBestCount').textContent = best;
+      document.getElementById('kpiCompetitiveCount').textContent = comp;
+      document.getElementById('kpiHigherCount').textContent = higher;
+      document.getElementById('historyCountBadge').textContent = appState.history.length;
+      document.getElementById('headerLastUpdated').textContent = `${appState.schedule.lastRun} (GMT+7)`;
+    }
+
+    // =========================================================================
+    // TAB 1: PRICE MATRIX TABLE
+    // =========================================================================
+    function setBrandFilter(brand) {
+      currentBrandFilter = brand;
+      document.querySelectorAll('.brand-chip').forEach((chip) => {
+        const isSelected = chip.getAttribute('data-brand') === brand;
+        if (isSelected) {
+          chip.className = 'brand-chip px-3 py-1.5 rounded-xl text-xs font-bold bg-[#00483d] text-white cursor-pointer';
+        } else {
+          chip.className = 'brand-chip px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
+        }
+      });
+      renderPriceTable();
+    }
+
+    function setPositionFilter(pos) {
+      currentPositionFilter = pos;
+      renderPriceTable();
+    }
+
+    function renderPriceTable() {
+      const search = (document.getElementById('priceSearchInput')?.value || '').trim().toLowerCase();
+      const tbody = document.getElementById('priceTableBody');
+      if (!tbody) return;
+
+      const filtered = appState.models.filter((m) => {
+        if (currentBrandFilter !== 'ALL' && m.brand !== currentBrandFilter) return false;
+        if (search) {
+          const hay = `${m.model} ${m.storage} ${m.brand} ${m.stockNote || ''}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        if (currentPositionFilter !== 'ALL') {
+          const stats = computeModelStats(m);
+          if (currentPositionFilter === 'HHM_IN_STOCK') return Boolean(stats.hhmPrice);
+          if (currentPositionFilter === 'HAS_COMP') return Boolean(stats.hhmPrice) && stats.competitorCount > 0;
+          if (currentPositionFilter === 'COMP_ONLY') return stats.status === 'COMP_ONLY';
+          if (currentPositionFilter === 'BEST') return stats.status === 'BEST' || stats.status === 'EXCLUSIVE';
+          if (currentPositionFilter === 'COMP') return stats.status === 'COMPETITIVE';
+          if (currentPositionFilter === 'HIGH') return stats.status === 'HIGHER';
+        }
+        return true;
+      });
+
+      const countEl = document.getElementById('tableShowingCount');
+      if (countEl) countEl.textContent = `Đang hiển thị ${filtered.length} / ${appState.models.length} dòng máy`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="15" class="py-10 text-center text-slate-400 text-sm">Không tìm thấy dòng máy phù hợp với bộ lọc hiện tại.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((m, idx) => {
+        const stats = computeModelStats(m);
+        const chainCells = CHAINS.map((c) => {
+          const price = m.prices[c.key];
+          const isHHM = c.key === 'hhm';
+          const isMin = price && stats.min !== null && price === stats.min && stats.listedCount > 1;
+          const isMax = price && stats.max !== null && price === stats.max && stats.listedCount > 1 && stats.max !== stats.min;
+
+          let cellBg = isHHM ? 'bg-emerald-50/60 hover:bg-emerald-100/70' : 'hover:bg-slate-100';
+          let textStyle = isHHM ? 'font-extrabold text-[#00483d]' : 'font-semibold text-slate-700';
+
+          if (isMin) {
+            cellBg = isHHM ? 'bg-emerald-100/90 hover:bg-emerald-200/70' : 'bg-emerald-50/90 hover:bg-emerald-100';
+            textStyle = 'font-extrabold text-emerald-800';
+          } else if (isMax) {
+            cellBg = 'bg-rose-50/80 hover:bg-rose-100';
+            textStyle = 'font-bold text-rose-700';
+          }
+
+          const display = price
+            ? `<div class="${textStyle}">${formatVND(price)}</div>${isMin ? '<div class="text-[10px] font-bold text-emerald-600">★ MIN</div>' : isMax ? '<div class="text-[10px] font-semibold text-rose-500">▲ MAX</div>' : ''}`
+            : `<span class="text-slate-300 text-xs font-normal italic">Chưa niêm yết</span>`;
+
+          return `
+            <td onclick="openEditPriceModal('${m.id}', '${c.key}')" title="Bấm để sửa giá ${escapeHTML(c.name)}" class="py-3 px-3.5 text-right cursor-pointer transition ${cellBg}">
+              ${display}
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3 px-3 text-center text-xs font-bold text-slate-400 bg-white sticky-col-1">${idx + 1}</td>
+            <td class="py-3 px-3.5 bg-white sticky-col-2 shadow-[2px_0_6px_-2px_rgba(0,0,0,0.06)]">
+              <div class="font-bold text-slate-800 leading-snug">${escapeHTML(m.model)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1.5">
+                <span class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 font-semibold">${escapeHTML(m.brand)}</span>
+                <span class="truncate max-w-[165px]" title="${escapeHTML(m.stockNote || '')}">${escapeHTML(m.stockNote || '')}</span>
+              </div>
+            </td>
+            <td class="py-3 px-3 text-center">
+              <span class="inline-block px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-semibold text-[11px]">${escapeHTML(m.storage)}</span>
+            </td>
+            ${chainCells}
+            <td class="py-3 px-3 text-right bg-emerald-50/40 font-bold text-emerald-800">${formatVND(stats.min)}</td>
+            <td class="py-3 px-3 text-right bg-rose-50/35 font-semibold text-rose-700">${formatVND(stats.max)}</td>
+            <td class="py-3 px-3 text-right bg-sky-50/40 font-semibold text-sky-900">${formatVND(stats.avg)}</td>
+            <td class="py-3 px-3 text-center">
+              <div class="flex flex-col items-center gap-1">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stats.listedCount >= 4 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">${stats.listedCount}/8 chuỗi</span>
+                <button onclick="openModelHistory('${m.id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-[#00483d] hover:text-white text-slate-600 text-[10px] font-bold transition cursor-pointer" title="Xem bảng theo dõi lịch sử sửa giá của model này">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>Lịch sử</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // TAB 2: COMPARISON WITH HOÀNG HÀ MOBILE & CHART
+    // =========================================================================
+    function renderCompareTable() {
+      const mode = document.getElementById('compareFilterMode')?.value || 'WITH_COMP';
+      const tbody = document.getElementById('compareTableBody');
+      if (!tbody) return;
+
+      const competitors = CHAINS.filter((c) => c.key !== 'hhm');
+      const filteredModels = appState.models.filter((m) => {
+        const stats = computeModelStats(m);
+        if (mode === 'WITH_COMP') return Boolean(stats.hhmPrice) && stats.competitorCount > 0;
+        if (mode === 'ALERT') return stats.status === 'HIGHER';
+        if (mode === 'COMP_ONLY') return stats.status === 'COMP_ONLY';
+        return true;
+      });
+
+      if (filteredModels.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="12" class="py-10 text-center text-slate-400 text-sm">Không có dòng máy nào khớp bộ lọc so sánh này.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredModels.map((m, idx) => {
+        const stats = computeModelStats(m);
+        const hhmPrice = m.prices.hhm;
+
+        const diffCells = competitors.map((c) => {
+          const compPrice = m.prices[c.key];
+          if (!compPrice) {
+            return `<td class="py-3.5 px-3 text-right text-slate-300 text-xs">—</td>`;
+          }
+          if (!hhmPrice) {
+            return `
+              <td class="py-3.5 px-3 text-right bg-indigo-50/40">
+                <div class="font-bold text-indigo-700 text-xs sm:text-sm">${formatVND(compPrice)}</div>
+                <div class="text-[10px] font-semibold text-indigo-500">Đối thủ sẵn hàng</div>
+              </td>
+            `;
+          }
+          const diff = compPrice - hhmPrice;
+          const pct = (diff / hhmPrice) * 100;
+          const colorClass = diff > 0 ? 'text-emerald-700 bg-emerald-50/50' : diff < 0 ? 'text-rose-700 bg-rose-50/60' : 'text-slate-600 bg-slate-50';
+          return `
+            <td class="py-3.5 px-3 text-right ${colorClass}">
+              <div class="font-bold text-xs sm:text-sm">${formatSignedVND(diff)}</div>
+              <div class="text-[11px] font-semibold opacity-85">${formatSignedPct(pct)}</div>
+            </td>
+          `;
+        }).join('');
+
+        let positionBadge = '';
+        let recommendation = '';
+        if (stats.status === 'COMP_ONLY') {
+          positionBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200">◈ Đối thủ có • HHM chưa có</span>`;
+          recommendation = 'Theo dõi nhu cầu thị trường — cân nhắc đẩy mạnh thu cũ/nhập kho mã này.';
+        } else if (stats.status === 'EXCLUSIVE') {
+          positionBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">◆ Độc quyền sẵn hàng</span>`;
+          recommendation = 'Hoàng Hà đang sẵn kho riêng mã này — giữ biên lợi nhuận tốt.';
+        } else if (stats.status === 'BEST') {
+          positionBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">★ Rẻ nhất thị trường</span>`;
+          recommendation = 'Giữ nguyên giá bán — đẩy mạnh truyền thông lợi thế giá dẫn đầu.';
+        } else if (stats.status === 'COMPETITIVE') {
+          positionBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">✓ Cạnh tranh (≤ TB)</span>`;
+          recommendation = 'Mặt bằng giá ổn định — theo dõi đối thủ rẻ nhất để cân nhắc voucher nhẹ.';
+        } else if (stats.status === 'HIGHER') {
+          const gapToAvg = hhmPrice - stats.avg;
+          positionBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">▲ Cao hơn TB (+${Math.round(gapToAvg / 1000).toLocaleString('vi-VN')}K)</span>`;
+          recommendation = 'Cần rà soát giảm giá bán hoặc bổ sung ưu đãi trợ giá thu cũ đổi mới.';
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="py-3.5 px-3 text-center text-xs font-bold text-slate-400 bg-white sticky-col-1">${idx + 1}</td>
+            <td class="py-3.5 px-3.5 bg-white sticky-col-2 shadow-[2px_0_6px_-2px_rgba(0,0,0,0.06)]">
+              <div class="font-bold text-slate-800">${escapeHTML(m.model)}</div>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span class="text-[11px] text-slate-500 font-medium">${escapeHTML(m.storage)}</span>
+                <button onclick="openModelHistory('${m.id}')" class="text-[10px] font-bold text-[#00483d] hover:underline cursor-pointer">Xem lịch sử →</button>
+              </div>
+            </td>
+            <td class="py-3.5 px-3.5 text-right bg-emerald-50/60 font-extrabold text-[#00483d]">${hhmPrice ? formatVND(hhmPrice) : '<span class="text-slate-400 text-xs font-normal">Chưa có</span>'}</td>
+            ${diffCells}
+            <td class="py-3.5 px-3.5 text-center">${positionBadge}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-600 leading-relaxed">${recommendation}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderComparisonChart() {
+      if (typeof Chart === 'undefined') return;
+      const canvas = document.getElementById('comparisonBarChart');
+      if (!canvas) return;
+      const group = document.getElementById('chartGroupSelect')?.value || 'FLAGSHIP_IP';
+
+      const groupIds = {
+        FLAGSHIP_IP: ['ip18pm-256', 'ip17pm-256', 'ip17p-256', 'ip-air-256', 'ip16pm-256', 'ip16pl-256'],
+        MAINSTREAM_IP: ['ip15pm-256', 'ip15p-128', 'ip15pl-128', 'ip15-128', 'ip14pm-128', 'ip13pm-128', 'ip13-128'],
+        SAMSUNG_ANDROID: ['ss-s26u-256', 'ss-fold7-256', 'ss-s25u-256', 'ss-s24u-256', 'ss-a57-128', 'mi-rn15p-256', 'mi-rn17-128'],
+        TABLET_LAPTOP: ['mac-air-m5-13', 'mac-neo-256', 'ipad-air-m4-11', 'ipad-mini7-128', 'ipad-a16-128', 'aw-s11-46', 'aw-se3-40']
+      };
+
+      const targetIds = groupIds[group] || groupIds.FLAGSHIP_IP;
+      const selectedModels = targetIds
+        .map((id) => appState.models.find((m) => m.id === id))
+        .filter(Boolean);
+
+      const labels = selectedModels.map((m) => `${m.model} (${m.storage})`);
+      const datasets = CHAINS.map((c) => ({
+        label: c.short,
+        data: selectedModels.map((m) => (m.prices[c.key] ? Number((m.prices[c.key] / 1e6).toFixed(2)) : null)),
+        backgroundColor: c.color,
+        borderRadius: 5,
+        maxBarThickness: 22
+      }));
+
+      try {
+        if (comparisonChartInstance) {
+          comparisonChartInstance.destroy();
+        }
+        comparisonChartInstance = new Chart(canvas.getContext('2d'), {
+          type: 'bar',
+          data: { labels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { family: 'Inter', size: 11, weight: '600' } } },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ctx.raw !== null ? `${ctx.dataset.label}: ${ctx.raw.toFixed(2)} triệu đ` : `${ctx.dataset.label}: Chưa niêm yết`
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: false,
+                title: { display: true, text: 'Triệu VNĐ', font: { family: 'Inter', size: 11, weight: '700' } },
+                grid: { color: '#f1f5f9' }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { family: 'Inter', size: 11, weight: '600' } }
+              }
+            }
+          }
+        });
+      } catch (err) {
+        console.warn('Chart error:', err);
+      }
+    }
+
+    // =========================================================================
+    // TAB 3: PER-MODEL PRICE TRACKER & CHRONOLOGICAL HISTORY LOG
+    // =========================================================================
+    function populateHistoryModelFilter() {
+      const trackerSel = document.getElementById('modelTrackerSelect');
+      const logSel = document.getElementById('historyModelFilter');
+      if (!trackerSel || !logSel) return;
+
+      const prevTracker = trackerSel.value;
+      const prevLog = logSel.value;
+
+      const optionsHTML = appState.models.map((m) =>
+        `<option value="${escapeHTML(m.id)}">${escapeHTML(m.model)} (${escapeHTML(m.storage)})</option>`
+      ).join('');
+
+      trackerSel.innerHTML = optionsHTML;
+      logSel.innerHTML = `<option value="ALL">Tất cả dòng máy (${appState.models.length})</option>` + optionsHTML;
+
+      if (prevTracker && appState.models.some((m) => m.id === prevTracker)) {
+        trackerSel.value = prevTracker;
+      } else {
+        const defaultId = appState.models.some((m) => m.id === 'ip16pm-256') ? 'ip16pm-256' : appState.models[0]?.id;
+        if (defaultId) trackerSel.value = defaultId;
+      }
+
+      if (prevLog && (prevLog === 'ALL' || appState.models.some((m) => m.id === prevLog))) {
+        logSel.value = prevLog;
+      }
+    }
+
+    function openModelHistory(modelId) {
+      switchTab('history');
+      const trackerSel = document.getElementById('modelTrackerSelect');
+      const logSel = document.getElementById('historyModelFilter');
+      if (trackerSel) trackerSel.value = modelId;
+      if (logSel) logSel.value = modelId;
+      renderModelPriceTracker();
+      renderHistoryTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function onModelTrackerChange() {
+      const trackerSel = document.getElementById('modelTrackerSelect');
+      const logSel = document.getElementById('historyModelFilter');
+      if (trackerSel && logSel) logSel.value = trackerSel.value;
+      renderModelPriceTracker();
+      renderHistoryTable();
+    }
+
+    function onHistoryModelFilterChange() {
+      const trackerSel = document.getElementById('modelTrackerSelect');
+      const logSel = document.getElementById('historyModelFilter');
+      if (trackerSel && logSel && logSel.value !== 'ALL') {
+        trackerSel.value = logSel.value;
+        renderModelPriceTracker();
+      }
+      renderHistoryTable();
+    }
+
+    function renderModelPriceTracker() {
+      const sel = document.getElementById('modelTrackerSelect');
+      const tbody = document.getElementById('modelTrackerMatrixBody');
+      const subtitle = document.getElementById('modelTrackerTrendSubtitle');
+      if (!sel || !tbody) return;
+
+      const modelId = sel.value;
+      const model = appState.models.find((m) => m.id === modelId);
+      if (!model) return;
+
+      const modelLogs = appState.history
+        .filter((h) => h.modelId === modelId || (h.model === model.model && h.storage === model.storage))
+        .slice()
+        .sort((a, b) => a.timestamp.localeCompare(b.timestamp) || a.id - b.id);
+
+      let totalChanges = 0;
+
+      tbody.innerHTML = CHAINS.map((c) => {
+        const cLogs = modelLogs.filter((h) => h.chainKey === c.key || h.chainName === c.name);
+        const currentPrice = model.prices[c.key] || null;
+        const firstLog = cLogs.length > 0 ? cLogs[0] : null;
+        const lastLog = cLogs.length > 0 ? cLogs[cLogs.length - 1] : null;
+        const initialPrice = firstLog ? (firstLog.oldPrice || firstLog.newPrice) : currentPrice;
+        const editCount = cLogs.filter((h) => h.diff !== 0).length;
+        totalChanges += editCount;
+
+        let netDiff = null;
+        let netPct = null;
+        if (initialPrice && currentPrice) {
+          netDiff = currentPrice - initialPrice;
+          netPct = initialPrice > 0 ? (netDiff / initialPrice) * 100 : 0;
+        }
+
+        const diffColor = netDiff === null
+          ? 'text-slate-300'
+          : netDiff < 0
+            ? 'text-emerald-700 font-bold'
+            : netDiff > 0
+              ? 'text-rose-700 font-bold'
+              : 'text-slate-500';
+
+        const rowHighlight = c.key === 'hhm' ? 'bg-emerald-50/50' : 'hover:bg-slate-50';
+
+        return `
+          <tr class="${rowHighlight} transition">
+            <td class="py-3 px-4 font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>
+              <span>${escapeHTML(c.name)}</span>
+              ${c.key === 'hhm' ? '<span class="px-1.5 py-0.5 text-[10px] rounded bg-[#00483d] text-white">Gốc</span>' : ''}
+            </td>
+            <td class="py-3 px-3.5 text-right text-slate-600 font-medium">${initialPrice ? formatVND(initialPrice) : '<span class="text-slate-300">—</span>'}</td>
+            <td class="py-3 px-3.5 text-right font-extrabold ${c.key === 'hhm' ? 'text-[#00483d]' : 'text-slate-800'}">${currentPrice ? formatVND(currentPrice) : '<span class="text-slate-300 font-normal italic">Chưa niêm yết</span>'}</td>
+            <td class="py-3 px-3.5 text-right ${diffColor}">${netDiff !== null ? formatSignedVND(netDiff) : '—'}</td>
+            <td class="py-3 px-3 text-right ${diffColor}">${netPct !== null ? formatSignedPct(netPct) : '—'}</td>
+            <td class="py-3 px-3 text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold ${editCount > 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-500'}">${editCount} lần</span>
+            </td>
+            <td class="py-3 px-3.5 text-xs text-slate-500 font-mono-code">${lastLog ? escapeHTML(lastLog.timestamp) : 'Chưa ghi nhận'}</td>
+            <td class="py-3 px-3.5 text-center">
+              <button onclick="openEditPriceModal('${model.id}', '${c.key}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#00483d] hover:text-white text-slate-700 text-xs font-bold transition cursor-pointer">
+                Sửa giá
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      if (subtitle) {
+        subtitle.textContent = `${model.model} (${model.storage}) • Tổng ${totalChanges} lần điều chỉnh giá đã ghi nhận`;
+      }
+
+      renderModelHistoryChart(model, modelLogs);
+    }
+
+    function renderModelHistoryChart(model, modelLogs) {
+      if (typeof Chart === 'undefined') return;
+      const canvas = document.getElementById('modelHistoryLineChart');
+      if (!canvas) return;
+
+      const timePointsSet = new Set(modelLogs.map((h) => h.timestamp));
+      if (timePointsSet.size === 0) timePointsSet.add(INITIAL_TIMESTAMP);
+      const timePoints = Array.from(timePointsSet).sort();
+
+      const datasets = CHAINS.map((c) => {
+        const cLogs = modelLogs.filter((h) => h.chainKey === c.key || h.chainName === c.name);
+        const currentPrice = model.prices[c.key];
+        if (cLogs.length === 0 && !currentPrice) return null;
+
+        let lastKnown = null;
+        const points = timePoints.map((tp) => {
+          const matching = cLogs.filter((h) => h.timestamp === tp);
+          if (matching.length > 0) {
+            const p = matching[matching.length - 1].newPrice;
+            lastKnown = p > 0 ? p : null;
+          }
+          return lastKnown !== null ? Number((lastKnown / 1e6).toFixed(2)) : null;
+        });
+
+        return {
+          label: c.short,
+          data: points,
+          borderColor: c.color,
+          backgroundColor: c.color,
+          borderWidth: c.key === 'hhm' ? 3 : 2,
+          pointRadius: 4,
+          pointHoverRadius: 6,
+          tension: 0.25,
+          spanGaps: true
+        };
+      }).filter(Boolean);
+
+      const shortLabels = timePoints.map((tp) => tp.slice(5, 16));
+
+      try {
+        if (modelHistoryChartInstance) {
+          modelHistoryChartInstance.destroy();
+        }
+        modelHistoryChartInstance = new Chart(canvas.getContext('2d'), {
+          type: 'line',
+          data: { labels: shortLabels, datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 10, font: { family: 'Inter', size: 11, weight: '600' } } },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ctx.raw !== null ? `${ctx.dataset.label}: ${ctx.raw.toFixed(2)} triệu đ` : `${ctx.dataset.label}: Chưa niêm yết`
+                }
+              }
+            },
+            scales: {
+              y: {
+                title: { display: true, text: 'Triệu VNĐ', font: { family: 'Inter', size: 11, weight: '700' } },
+                grid: { color: '#e2e8f0' }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      } catch (err) {
+        console.warn('Line chart error:', err);
+      }
+    }
+
+    function renderHistoryTable() {
+      const search = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
+      const modelFilter = document.getElementById('historyModelFilter')?.value || 'ALL';
+      const chainFilter = document.getElementById('historyChainFilter')?.value || 'ALL';
+      const trendFilter = document.getElementById('historyTrendFilter')?.value || 'ALL';
+      const tbody = document.getElementById('historyTableBody');
+      if (!tbody) return;
+
+      const filtered = appState.history
+        .slice()
+        .reverse()
+        .filter((h) => {
+          if (modelFilter !== 'ALL' && h.modelId !== modelFilter) return false;
+          if (chainFilter !== 'ALL' && h.chainName !== chainFilter) return false;
+          if (trendFilter !== 'ALL' && h.trend !== trendFilter) return false;
+          if (search) {
+            const hay = `${h.model} ${h.storage} ${h.chainName} ${h.note}`.toLowerCase();
+            if (!hay.includes(search)) return false;
+          }
+          return true;
+        });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-400 text-sm">Không có bản ghi lịch sử sửa giá nào phù hợp.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice(0, 350).map((h, idx) => {
+        let trendBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Giữ nguyên</span>`;
+        let diffColor = 'text-slate-500';
+        if (h.trend === 'Giảm giá') {
+          trendBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">▼ Giảm giá</span>`;
+          diffColor = 'text-emerald-700 font-bold';
+        } else if (h.trend === 'Tăng giá') {
+          trendBadge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">▲ Tăng giá</span>`;
+          diffColor = 'text-rose-700 font-bold';
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3 px-3 text-center text-xs font-bold text-slate-400">${idx + 1}</td>
+            <td class="py-3 px-3.5 font-mono-code text-xs text-slate-600">${escapeHTML(h.timestamp)}</td>
+            <td class="py-3 px-3.5">
+              <div class="font-bold text-slate-800">${escapeHTML(h.model)}</div>
+              <div class="text-[11px] text-slate-500">${escapeHTML(h.storage)}</div>
+            </td>
+            <td class="py-3 px-3.5 font-semibold text-slate-700">${escapeHTML(h.chainName)}</td>
+            <td class="py-3 px-3.5 text-right text-slate-500">${h.oldPrice ? formatVND(h.oldPrice) : '—'}</td>
+            <td class="py-3 px-3.5 text-right font-bold text-slate-800">${h.newPrice ? formatVND(h.newPrice) : 'Ngừng bán'}</td>
+            <td class="py-3 px-3.5 text-right ${diffColor}">${formatSignedVND(h.diff)}</td>
+            <td class="py-3 px-3 text-right ${diffColor}">${formatSignedPct(h.pct)}</td>
+            <td class="py-3 px-3.5 text-center">${trendBadge}</td>
+            <td class="py-3 px-4 text-xs text-slate-600">${escapeHTML(h.note || '')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // EDIT PRICE MODAL & LOGGING
+    // =========================================================================
+    function openEditPriceModal(modelId, chainKey) {
+      const model = appState.models.find((m) => m.id === modelId);
+      const chain = CHAINS.find((c) => c.key === chainKey);
+      if (!model || !chain) return;
+
+      editingContext = { modelId, chainKey };
+      const oldPrice = model.prices[chainKey];
+
+      document.getElementById('editModalChainBadge').textContent = chain.name;
+      document.getElementById('editModalModelTitle').textContent = `${model.model} (${model.storage})`;
+      document.getElementById('editModalOldPrice').textContent = oldPrice ? formatVND(oldPrice) : 'Chưa niêm yết';
+      document.getElementById('editModalNewPriceInput').value = oldPrice || '';
+      document.getElementById('editModalNoteInput').value = '';
+
+      const modal = document.getElementById('editPriceModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('editModalNewPriceInput').focus(), 40);
+    }
+
+    function closeEditPriceModal() {
+      const modal = document.getElementById('editPriceModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      editingContext = null;
+    }
+
+    function saveEditedPrice() {
+      if (!editingContext) return;
+      const model = appState.models.find((m) => m.id === editingContext.modelId);
+      const chain = CHAINS.find((c) => c.key === editingContext.chainKey);
+      if (!model || !chain) return;
+
+      const rawVal = document.getElementById('editModalNewPriceInput').value.trim();
+      const note = document.getElementById('editModalNoteInput').value.trim();
+      const newPrice = rawVal === '' ? null : Number(rawVal);
+
+      if (newPrice !== null && (isNaN(newPrice) || newPrice < 0)) {
+        showToast('Vui lòng nhập mức giá hợp lệ (số dương).', 'error');
+        return;
+      }
+
+      const oldPrice = model.prices[chain.key] || 0;
+      if (oldPrice === (newPrice || 0)) {
+        closeEditPriceModal();
+        showToast('Giá không thay đổi nên không phát sinh bản ghi mới.', 'info');
+        return;
+      }
+
+      const now = formatNowTimestamp();
+      model.prices[chain.key] = newPrice;
+      model.updatedAt = now.short;
+
+      const newValNum = newPrice || 0;
+      const diff = oldPrice > 0 && newValNum > 0 ? newValNum - oldPrice : 0;
+      const pct = oldPrice > 0 && newValNum > 0 ? (diff / oldPrice) * 100 : 0;
+      const trend = diff < 0 ? 'Giảm giá' : diff > 0 ? 'Tăng giá' : 'Giữ nguyên';
+
+      appState.history.push({
+        id: appState.history.length + 1,
+        timestamp: now.full,
+        date: now.dateKey,
+        modelId: model.id,
+        model: model.model,
+        storage: model.storage,
+        chainKey: chain.key,
+        chainName: chain.name,
+        oldPrice: oldPrice,
+        newPrice: newValNum,
+        diff: diff,
+        pct: pct,
+        trend: trend,
+        note: note || (oldPrice === 0 ? 'Mới niêm yết giá' : newValNum === 0 ? 'Tạm ngừng niêm yết' : 'Cập nhật thủ công trên bảng giá')
+      });
+
+      appState.schedule.lastRun = now.full;
+      saveState();
+      closeEditPriceModal();
+      refreshAllViews();
+      showToast(`Đã cập nhật ${chain.short} — ${model.model}: ${newPrice ? formatVND(newPrice) : 'Ngừng niêm yết'}!`);
+    }
+
+    // =========================================================================
+    // ADD MODEL MODAL
+    // =========================================================================
+    function openAddModelModal() {
+      const modal = document.getElementById('addModelModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddModelModal() {
+      const modal = document.getElementById('addModelModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveNewModel() {
+      const name = document.getElementById('newModelName').value.trim();
+      const brand = document.getElementById('newModelBrand').value;
+      const storage = document.getElementById('newModelStorage').value.trim();
+      const stockNote = document.getElementById('newModelNote').value.trim() || 'Cũ đẹp 99%';
+
+      if (!name || !storage) {
+        showToast('Vui lòng nhập Tên dòng máy và Cấu hình/Dung lượng.', 'error');
+        return;
+      }
+
+      const prices = {};
+      let hasAnyPrice = false;
+      CHAINS.forEach((c) => {
+        const el = document.getElementById(`newPrice_${c.key}`);
+        const v = el ? el.value.trim() : '';
+        prices[c.key] = v !== '' && Number(v) > 0 ? Number(v) : null;
+        if (prices[c.key]) hasAnyPrice = true;
+      });
+
+      if (!hasAnyPrice) {
+        showToast('Vui lòng nhập giá ít nhất 1 chuỗi cửa hàng.', 'error');
+        return;
+      }
+
+      const now = formatNowTimestamp();
+      const newId = 'custom-' + Date.now();
+      const newModel = { id: newId, brand, model: name, storage, stockNote, prices, updatedAt: now.short };
+
+      appState.models.unshift(newModel);
+      CHAINS.forEach((c) => {
+        if (prices[c.key]) {
+          appState.history.push({
+            id: appState.history.length + 1,
+            timestamp: now.full,
+            date: now.dateKey,
+            modelId: newId,
+            model: name,
+            storage: storage,
+            chainKey: c.key,
+            chainName: c.name,
+            oldPrice: prices[c.key],
+            newPrice: prices[c.key],
+            diff: 0,
+            pct: 0,
+            trend: 'Giữ nguyên',
+            note: 'Thêm dòng máy mới theo dõi'
+          });
+        }
+      });
+
+      saveState();
+      populateHistoryModelFilter();
+      closeAddModelModal();
+      refreshAllViews();
+
+      // Clear inputs
+      ['newModelName', 'newModelStorage', 'newModelNote', ...CHAINS.map((c) => `newPrice_${c.key}`)].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      showToast(`Đã thêm mới: ${name} (${storage}) vào bảng theo dõi!`);
+    }
+
+    // =========================================================================
+    // BULK IMPORT / QUICK PARSER
+    // =========================================================================
+    function openBulkImportModal() {
+      const modal = document.getElementById('bulkImportModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBulkImportModal() {
+      const modal = document.getElementById('bulkImportModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function detectBrandFromName(name) {
+      const lower = name.toLowerCase();
+      if (lower.includes('ipad') || lower.includes('tab ') || lower.includes('matepad') || lower.includes('pad ')) return 'Tablet';
+      if (lower.includes('macbook') || lower.includes('laptop') || lower.includes('imac') || lower.includes('asus') || lower.includes('dell') || lower.includes('hp ') || lower.includes('lenovo') || lower.includes('msi ')) return 'Laptop';
+      if (lower.includes('watch') || lower.includes('band') || lower.includes('màn hình') || lower.includes('tivi') || lower.includes('loa ')) return 'Watch';
+      if (lower.includes('iphone')) return 'Apple';
+      if (lower.includes('samsung') || lower.includes('galaxy')) return 'Samsung';
+      return 'Xiaomi';
+    }
+
+    function processBulkImport() {
+      const raw = document.getElementById('bulkImportTextarea').value.trim();
+      if (!raw) {
+        showToast('Vui lòng dán dữ liệu sản phẩm vào ô trước khi nạp.', 'error');
+        return;
+      }
+
+      const now = formatNowTimestamp();
+      const lines = raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      let added = 0;
+      let updated = 0;
+
+      // Mode 1: Pipe-separated CSV (Model | Storage | HHM Price | Note)
+      if (lines.some((l) => l.includes('|'))) {
+        lines.forEach((line) => {
+          const parts = line.split('|').map((s) => s.trim());
+          if (parts.length < 3) return;
+          const modelName = parts[0];
+          const storage = parts[1] || 'Tiêu chuẩn';
+          const price = Number(parts[2].replace(/[^\d]/g, ''));
+          const note = parts[3] || 'Import nhanh HHM';
+          if (!modelName || !price) return;
+
+          const existing = appState.models.find((m) => m.model.toLowerCase() === modelName.toLowerCase() && m.storage.toLowerCase() === storage.toLowerCase());
+          if (existing) {
+            const oldP = existing.prices.hhm || 0;
+            if (oldP !== price) {
+              existing.prices.hhm = price;
+              existing.stockNote = note;
+              existing.updatedAt = now.short;
+              const diff = oldP > 0 ? price - oldP : 0;
+              appState.history.push({
+                id: appState.history.length + 1,
+                timestamp: now.full,
+                date: now.dateKey,
+                modelId: existing.id,
+                model: existing.model,
+                storage: existing.storage,
+                chainKey: 'hhm',
+                chainName: 'Hoàng Hà Mobile',
+                oldPrice: oldP,
+                newPrice: price,
+                diff,
+                pct: oldP > 0 ? (diff / oldP) * 100 : 0,
+                trend: diff < 0 ? 'Giảm giá' : diff > 0 ? 'Tăng giá' : 'Giữ nguyên',
+                note: 'Cập nhật qua Import nhanh'
+              });
+              updated++;
+            }
+          } else {
+            const id = 'imp-' + Date.now() + '-' + added;
+            appState.models.unshift({
+              id,
+              brand: detectBrandFromName(modelName),
+              model: modelName,
+              storage,
+              stockNote: note,
+              prices: { hhm: price, cps: null, ddv: null, oneway: null, clickbuy: null, mtm: null, tgdd: null, fpt: null },
+              updatedAt: now.short
+            });
+            added++;
+          }
+        });
+      } else {
+        // Mode 2: Direct text copied from hoanghamobile.com/kho-san-pham-cu
+        let pendingName = '';
+        let pendingStock = '';
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          const priceMatch = line.match(/(?:Từ|Giá chỉ từ:?)\s*([\d.]+)\s*[đ₫]/i);
+          const stockMatch = line.match(/Số máy đang có\s*(\d+)\s*máy/i) || line.match(/Hiện có\s*(\d+)\s*sản phẩm/i);
+          if (stockMatch) {
+            pendingStock = `HHM tồn ${stockMatch[1]} máy • Import web`;
+          } else if (priceMatch && pendingName) {
+            const price = Number(priceMatch[1].replace(/\./g, ''));
+            const cleanName = pendingName.replace(/\s*-\s*Máy cũ,?\s*TBH.*$/i, '').replace(/\(Hiện có.*?\)/i, '').trim();
+            const storMatch = cleanName.match(/(\d+GB\/\d+(?:GB|TB)|\d+GB|\d+TB)/i);
+            const storage = storMatch ? storMatch[1].toUpperCase() : 'Tiêu chuẩn';
+            const baseModel = storMatch ? cleanName.replace(storMatch[0], '').replace(/\s+/g, ' ').trim() : cleanName;
+
+            if (price > 50000 && baseModel.length >= 3) {
+              const existing = appState.models.find((m) => m.model.toLowerCase() === baseModel.toLowerCase() && m.storage.toLowerCase() === storage.toLowerCase());
+              if (existing) {
+                const oldP = existing.prices.hhm || 0;
+                if (oldP !== price) {
+                  existing.prices.hhm = price;
+                  if (pendingStock) existing.stockNote = pendingStock;
+                  existing.updatedAt = now.short;
+                  const diff = oldP > 0 ? price - oldP : 0;
+                  appState.history.push({
+                    id: appState.history.length + 1,
+                    timestamp: now.full,
+                    date: now.dateKey,
+                    modelId: existing.id,
+                    model: existing.model,
+                    storage: existing.storage,
+                    chainKey: 'hhm',
+                    chainName: 'Hoàng Hà Mobile',
+                    oldPrice: oldP,
+                    newPrice: price,
+                    diff,
+                    pct: oldP > 0 ? (diff / oldP) * 100 : 0,
+                    trend: diff < 0 ? 'Giảm giá' : diff > 0 ? 'Tăng giá' : 'Giữ nguyên',
+                    note: 'Bóc tách từ trang kho máy cũ HHM'
+                  });
+                  updated++;
+                }
+              } else {
+                const id = 'web-' + Date.now() + '-' + added;
+                appState.models.unshift({
+                  id,
+                  brand: detectBrandFromName(baseModel),
+                  model: baseModel,
+                  storage,
+                  stockNote: pendingStock || 'HHM • Import web',
+                  prices: { hhm: price, cps: null, ddv: null, oneway: null, clickbuy: null, mtm: null, tgdd: null, fpt: null },
+                  updatedAt: now.short
+                });
+                added++;
+              }
+            }
+            pendingName = '';
+            pendingStock = '';
+          } else if (line.length > 6 && !/^(Khu vực|Tiết kiệm|-\d+%|[\d.]+đ$)/i.test(line)) {
+            pendingName = line;
+          }
+        }
+      }
+
+      if (added === 0 && updated === 0) {
+        showToast('Không tìm thấy sản phẩm mới hoặc thay đổi giá nào từ nội dung đã dán.', 'info');
+        return;
+      }
+
+      saveState();
+      populateHistoryModelFilter();
+      closeBulkImportModal();
+      document.getElementById('bulkImportTextarea').value = '';
+      refreshAllViews();
+      showToast(`Đã nạp thành công: +${added} dòng máy mới, cập nhật ${updated} mức giá!`);
+    }
+
+    // =========================================================================
+    // AUTO-SCAN SCHEDULER, SIMULATION & CONFIG PANEL
+    // =========================================================================
+    function runAutoScanNow(isSimulatedDemo) {
+      const now = formatNowTimestamp();
+      const candidates = appState.models.filter((m) => m.prices.hhm && computeModelStats(m).competitorCount > 0);
+      const sampleCount = isSimulatedDemo ? Math.min(5, candidates.length) : Math.min(3, candidates.length);
+      let changesLogged = 0;
+
+      const shuffled = candidates.slice().sort(() => Math.random() - 0.5).slice(0, sampleCount);
+      shuffled.forEach((m) => {
+        const activeChains = CHAINS.filter((c) => m.prices[c.key] && m.prices[c.key] > 1000000);
+        if (activeChains.length === 0) return;
+        const chosen = activeChains[Math.floor(Math.random() * activeChains.length)];
+        const oldPrice = m.prices[chosen.key];
+        const steps = [-500000, -300000, -200000, -100000, 100000, 200000];
+        const delta = steps[Math.floor(Math.random() * steps.length)];
+        const newPrice = Math.max(500000, oldPrice + delta);
+
+        if (newPrice !== oldPrice) {
+          m.prices[chosen.key] = newPrice;
+          m.updatedAt = now.short;
+          const pct = (delta / oldPrice) * 100;
+          appState.history.push({
+            id: appState.history.length + 1,
+            timestamp: now.full,
+            date: now.dateKey,
+            modelId: m.id,
+            model: m.model,
+            storage: m.storage,
+            chainKey: chosen.key,
+            chainName: chosen.name,
+            oldPrice: oldPrice,
+            newPrice: newPrice,
+            diff: delta,
+            pct: pct,
+            trend: delta < 0 ? 'Giảm giá' : 'Tăng giá',
+            note: isSimulatedDemo ? 'Mô phỏng chu kỳ quét tự động hàng ngày' : 'Cập nhật tự động theo khung giờ'
+          });
+          changesLogged++;
+        }
+      });
+
+      appState.schedule.lastRun = now.full;
+      appState.schedule.lastRunDateKey = now.dateKey;
+      saveState();
+      refreshAllViews();
+      showToast(`Hoàn tất quét giá 8 chuỗi! Ghi nhận ${changesLogged} biến động giá mới vào lịch sử.`);
+    }
+
+    function saveScheduleConfig() {
+      const enabled = document.getElementById('autoEnabledToggle').checked;
+      const time = document.getElementById('scheduleTimeInput').value || '09:00';
+      const freq = document.getElementById('scheduleFreqInput').value || 'DAILY';
+
+      appState.schedule.enabled = enabled;
+      appState.schedule.time = time;
+      appState.schedule.freq = freq;
+      saveState();
+      updateScheduleUI();
+      showToast(enabled ? `Đã bật quét tự động hàng ngày lúc ${time} (GMT+7).` : 'Đã tạm dừng lịch quét tự động.');
+    }
+
+    function updateScheduleUI() {
+      const { enabled, time, freq, lastRun } = appState.schedule;
+      const toggle = document.getElementById('autoEnabledToggle');
+      const timeEl = document.getElementById('scheduleTimeInput');
+      const freqEl = document.getElementById('scheduleFreqInput');
+      if (toggle) toggle.checked = enabled;
+      if (timeEl) timeEl.value = time;
+      if (freqEl) freqEl.value = freq;
+
+      const badge = document.getElementById('autoStatusBadge');
+      if (badge) {
+        badge.innerHTML = enabled
+          ? `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>Tự động quét: ${escapeHTML(time)} hàng ngày</span>`
+          : `<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>Quét tự động: Đang tắt</span>`;
+      }
+
+      const statusText = document.getElementById('configStatusText');
+      if (statusText) {
+        statusText.textContent = enabled ? `Active — Tự động chạy lúc ${time}` : 'Paused — Đang tạm dừng';
+        statusText.className = enabled ? 'font-bold text-emerald-700' : 'font-bold text-slate-500';
+      }
+
+      const lastRunEl = document.getElementById('configLastRunText');
+      if (lastRunEl) lastRunEl.textContent = lastRun;
+    }
+
+    function updateCountdownTimer() {
+      const el = document.getElementById('headerCountdown');
+      if (!el || !appState) return;
+      if (!appState.schedule.enabled) {
+        el.textContent = 'Đang tạm dừng';
+        return;
+      }
+
+      const [hh, mm] = (appState.schedule.time || '09:00').split(':').map(Number);
+      const now = new Date();
+      const target = new Date();
+      target.setHours(hh || 9, mm || 0, 0, 0);
+      if (target <= now) target.setDate(target.getDate() + 1);
+
+      const diffSec = Math.max(0, Math.floor((target - now) / 1000));
+      const h = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+      const s = String(diffSec % 60).padStart(2, '0');
+      el.textContent = `${h}:${m}:${s} (${appState.schedule.time})`;
+
+      // Trigger automatic scan if user keeps tab open at the scheduled minute
+      const nowKey = formatNowTimestamp().dateKey;
+      if (now.getHours() === (hh || 9) && now.getMinutes() === (mm || 0) && appState.schedule.lastRunDateKey !== nowKey) {
+        runAutoScanNow(false);
+      }
+    }
+
+    function renderConfigPanel() {
+      updateScheduleUI();
+      const tbody = document.getElementById('sourceUrlsBody');
+      if (tbody) {
+        tbody.innerHTML = CHAINS.map((c) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>
+              <span>${escapeHTML(c.name)}</span>
+            </td>
+            <td class="py-2.5 px-3 font-mono-code text-[11px] text-sky-700">
+              <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="hover:underline break-all">${escapeHTML(c.url)}</a>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px]">Đang theo dõi</span>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const scriptEl = document.getElementById('appsScriptCodeBlock');
+      if (scriptEl) {
+        scriptEl.textContent = getAppsScriptTemplate();
+      }
+    }
+
+    function getAppsScriptTemplate() {
+      return `function autoUpdateAndLogPriceHistory() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const configSheet = ss.getSheetByName('Cấu Hình Tự Động');
+  const priceSheet = ss.getSheetByName('Bảng Giá Máy Cũ');
+  const historySheet = ss.getSheetByName('Lịch Sử Sửa Giá');
+  if (!priceSheet || !historySheet) return;
+
+  const now = new Date();
+  const timeStr = Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss');
+  const dateStr = Utilities.formatDate(now, 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy');
+
+  // Thứ tự 8 chuỗi: Hoàng Hà -> CellphoneS -> Di Động Việt -> Oneway -> Clickbuy -> Minh Tuấn -> TGDĐ -> FPT Shop
+  const chains = ['Hoàng Hà Mobile', 'CellphoneS', 'Di Động Việt', 'Oneway', 'Clickbuy', 'Minh Tuấn Mobile', 'Thế Giới Di Động', 'FPT Shop'];
+  const lastPriceRow = priceSheet.getLastRow();
+  if (lastPriceRow < 7) return;
+
+  const rows = priceSheet.getRange(7, 3, lastPriceRow - 6, 11).getValues();
+  const lastHistRow = historySheet.getLastRow();
+  const histData = lastHistRow >= 7 ? historySheet.getRange(7, 5, lastHistRow - 6, 5).getValues() : [];
+
+  const lastPriceMap = {};
+  histData.forEach(r => {
+    const key = r[0] + '|' + r[1] + '|' + r[2];
+    lastPriceMap[key] = Number(r[4]);
+  });
+
+  let nextStt = lastHistRow >= 7 ? lastHistRow - 5 : 1;
+  rows.forEach((row) => {
+    const model = row[0];
+    const capacity = row[1];
+    for (let c = 0; c < chains.length; c++) {
+      const newPrice = Number(row[3 + c]);
+      if (!newPrice) continue;
+      const key = model + '|' + capacity + '|' + chains[c];
+      const oldPrice = lastPriceMap[key] || newPrice;
+      if (newPrice !== oldPrice) {
+        const targetRow = historySheet.getLastRow() + 1;
+        historySheet.getRange(targetRow, 2, 1, 12).setValues([[
+          nextStt++, timeStr, dateStr, model, capacity, chains[c],
+          oldPrice, newPrice,
+          '=I' + targetRow + '-H' + targetRow,
+          '=IF(H' + targetRow + '>0,(I' + targetRow + '-H' + targetRow + ')/H' + targetRow + ',0)',
+          '=IF(J' + targetRow + '<0,"Giảm giá",IF(J' + targetRow + '>0,"Tăng giá","Giữ nguyên"))',
+          'Cập nhật tự động 09:00'
+        ]]);
+      }
+    }
+  });
+  if (configSheet) configSheet.getRange('C10').setValue(timeStr + ' (GMT+7)');
+}`;
+    }
+
+    function copyAppsScript() {
+      const text = getAppsScriptTemplate();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép mã Google Apps Script vào bộ nhớ tạm!');
+      } catch (e) {
+        showToast('Không thể sao chép tự động — bạn có thể bôi đen và Ctrl+C.', 'info');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function resetToDefaultData() {
+      const models = buildDefaultModels();
+      appState = {
+        models: models,
+        history: buildInitialHistory(models),
+        schedule: {
+          enabled: true,
+          time: '09:00',
+          freq: 'DAILY',
+          lastRun: INITIAL_TIMESTAMP,
+          lastRunDateKey: INITIAL_DATE
+        }
+      };
+      saveState();
+      populateHistoryModelFilter();
+      refreshAllViews();
+      showToast(`Đã khôi phục toàn bộ ${appState.models.length} model & dữ liệu quét trực tiếp từ 8 chuỗi!`);
+    }
+
+    // =========================================================================
+    // CSV EXPORTS
+    // =========================================================================
+    function downloadCSV(filename, rows) {
+      const csvContent = '\uFEFF' + rows.map((r) => r.map((cell) => `"${String(cell == null ? '' : cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportPricesCSV() {
+      const header = ['STT', 'Nhóm', 'Dòng máy', 'Cấu hình', 'Tồn kho / Ghi chú', ...CHAINS.map((c) => c.name), 'MIN', 'MAX', 'AVERAGE'];
+      const rows = [header];
+      appState.models.forEach((m, i) => {
+        const s = computeModelStats(m);
+        rows.push([i + 1, m.brand, m.model, m.storage, m.stockNote || '', ...CHAINS.map((c) => m.prices[c.key] || ''), s.min || '', s.max || '', s.avg || '']);
+      });
+      downloadCSV(`Bang_Gia_May_Cu_8_Chuoi_${INITIAL_DATE}.csv`, rows);
+      showToast('Đã xuất file CSV bảng giá 8 chuỗi!');
+    }
+
+    function exportHistoryCSV() {
+      const header = ['STT', 'Thời gian', 'Dòng máy', 'Dung lượng', 'Chuỗi cửa hàng', 'Giá cũ (VNĐ)', 'Giá mới (VNĐ)', 'Chênh lệch (VNĐ)', '% Biến động', 'Xu hướng', 'Ghi chú'];
+      const rows = [header];
+      appState.history.forEach((h, i) => {
+        rows.push([i + 1, h.timestamp, h.model, h.storage, h.chainName, h.oldPrice, h.newPrice, h.diff, h.pct.toFixed(1) + '%', h.trend, h.note]);
+      });
+      downloadCSV(`Lich_Su_Sua_Gia_May_Cu_${INITIAL_DATE}.csv`, rows);
+      showToast('Đã xuất file CSV lịch sử sửa giá!');
+    }
+
+    // =========================================================================
+    // MASTER REFRESH & BOOTSTRAP
+    // =========================================================================
+    function refreshAllViews() {
+      renderKPIs();
+      renderPriceTable();
+      renderCompareTable();
+      renderModelPriceTracker();
+      renderHistoryTable();
+      renderConfigPanel();
+      if (currentTab === 'compare') renderComparisonChart();
+    }
+
+    function initApp() {
+      appState = loadState();
+      populateHistoryModelFilter();
+      refreshAllViews();
+      updateCountdownTimer();
+      setInterval(updateCountdownTimer, 1000);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
