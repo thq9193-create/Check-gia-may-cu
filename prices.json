@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-24 00:46:51",
+  "updatedAt": "2026-12-24 01:09:03",
   "source": "GitHub Actions Auto-Crawl (8 Websites)",
   "crawlReport": {
-    "ranAt": "2026-12-24 00:46:51",
-    "durationMs": 129645,
-    "totalPriceChanges": 47,
+    "ranAt": "2026-12-24 01:09:03",
+    "durationMs": 126203,
+    "totalPriceChanges": 0,
     "chains": {
       "hhm": {
         "name": "Hoàng Hà Mobile",
@@ -12,7 +12,7 @@
         "totalPages": 6,
         "parsedCandidates": 128,
         "matchedModels": 56,
-        "updatedPrices": 5
+        "updatedPrices": 0
       },
       "cps": {
         "name": "CellphoneS",
@@ -20,7 +20,7 @@
         "totalPages": 6,
         "parsedCandidates": 121,
         "matchedModels": 35,
-        "updatedPrices": 10
+        "updatedPrices": 0
       },
       "ddv": {
         "name": "Di Động Việt",
@@ -28,7 +28,7 @@
         "totalPages": 3,
         "parsedCandidates": 54,
         "matchedModels": 33,
-        "updatedPrices": 8
+        "updatedPrices": 0
       },
       "oneway": {
         "name": "Oneway",
@@ -36,7 +36,7 @@
         "totalPages": 4,
         "parsedCandidates": 40,
         "matchedModels": 17,
-        "updatedPrices": 2
+        "updatedPrices": 0
       },
       "clickbuy": {
         "name": "Clickbuy",
@@ -44,7 +44,7 @@
         "totalPages": 3,
         "parsedCandidates": 46,
         "matchedModels": 39,
-        "updatedPrices": 21
+        "updatedPrices": 0
       },
       "mtm": {
         "name": "Minh Tuấn Mobile",
@@ -52,7 +52,7 @@
         "totalPages": 1,
         "parsedCandidates": 30,
         "matchedModels": 22,
-        "updatedPrices": 1
+        "updatedPrices": 0
       },
       "tgdd": {
         "name": "Thế Giới Di Động",
