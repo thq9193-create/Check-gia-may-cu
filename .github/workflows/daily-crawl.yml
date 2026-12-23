@@ -1,25 +1,15 @@
-name: Daily Price Crawler
+  - name: Thiết lập Node.js 20
+    uses: actions/setup-node@v4
+    with:
+      node-version: '20'
 
-on:
-  schedule:
-    - cron: '0 2 * * *'
-  workflow_dispatch:
+  - name: Chạy script quét giá thật 8 chuỗi
+    run: node scripts/crawl-prices.mjs
 
-permissions:
-  contents: write
-
-jobs:
-  crawl-used-prices:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - run: node scripts/crawl-prices.mjs
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add prices.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update prices"
-          git push
+  - name: Tự động lưu prices.json lên nhánh main
+    run: |
+      git config user.name "github-actions[bot]"
+      git config user.email "github-actions[bot]@users.noreply.github.com"
+      git add prices.json
+      git diff --quiet && git diff --staged --quiet || git commit -m "chore: cap nhat gia may cu that $(date -u +'%Y-%m-%d %H:%M UTC')"
+      git push
