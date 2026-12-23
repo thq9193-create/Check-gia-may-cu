@@ -62,7 +62,7 @@
 
           <div class="bg-emerald-950/50 border border-white/15 rounded-xl px-3.5 py-2 text-xs">
             <div class="text-emerald-200/80">Lịch GitHub Actions</div>
-            <div id="headerCountdown" class="font-mono-code font-bold text-amber-300 mt-0.5">09:00 hàng ngày</div>
+            <div id="headerCountdown" class="font-mono-code font-bold text-amber-300 mt-0.5">Mỗi 1h (08:30–21:30)</div>
           </div>
 
           <button onclick="syncRealPricesJson()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm shadow-md transition cursor-pointer" title="Tải file prices.json thật từ GitHub/Server (không bao giờ tự sinh giá ảo)">
@@ -498,7 +498,7 @@
           <span>🔒 Cam kết minh bạch dữ liệu (Đã gỡ bỏ 100% tính năng giả lập giá ngẫu nhiên):</span>
         </div>
         <p class="leading-relaxed">
-          Vì trình duyệt web chặn <strong>CORS</strong> khi trang tĩnh gọi sang website của các chuỗi bán lẻ khác, ứng dụng này <strong>tuyệt đối không tự bịa giá ngẫu nhiên</strong>. Để trang GitHub Pages của bạn tự động cập nhật <strong>giá thật 100% lúc 09:00 sáng hàng ngày</strong>, hãy thêm 2 file <strong>GitHub Actions</strong> bên dưới vào kho GitHub <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-mono-code">Check-gia-may-cu</code> — máy chủ của GitHub sẽ chạy cào dữ liệu thật miễn phí mỗi sáng và lưu vào file <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-mono-code">prices.json</code>.
+          Vì trình duyệt web chặn <strong>CORS</strong> khi trang tĩnh gọi sang website của các chuỗi bán lẻ khác, ứng dụng này <strong>tuyệt đối không tự bịa giá ngẫu nhiên</strong>. Để trang GitHub Pages của bạn tự động cập nhật <strong>giá thật 100% mỗi 1 tiếng trong giờ làm việc (08:30 – 21:30 hàng ngày)</strong>, hãy thêm 2 file <strong>GitHub Actions</strong> bên dưới vào kho GitHub <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-mono-code">Check-gia-may-cu</code> — máy chủ của GitHub sẽ chạy cào dữ liệu thật miễn phí định kỳ và lưu vào file <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-mono-code">prices.json</code>.
         </p>
       </div>
 
@@ -571,8 +571,8 @@
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 class="text-base font-extrabold text-slate-800">File 1: GitHub Actions Tự Động Quét 09:00 Sáng Hàng Ngày (<code class="font-mono-code text-xs">.github/workflows/daily-crawl.yml</code>)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Tạo file này trên GitHub để máy chủ GitHub tự chạy quét giá thật miễn phí mỗi sáng lúc 09:00 (02:00 UTC) và tự commit vào repo</p>
+            <h2 class="text-base font-extrabold text-slate-800">File 1: GitHub Actions Tự Động Quét Mỗi 1h (08:30 – 21:30 Hàng Ngày) (<code class="font-mono-code text-xs">.github/workflows/daily-crawl.yml</code>)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Tạo file này trên GitHub để máy chủ GitHub tự chạy quét giá thật miễn phí mỗi 1 tiếng từ 08:30 đến 21:30 (01:30–14:30 UTC) và tự commit vào repo</p>
           </div>
           <button onclick="copyCodeBlock('ghActionCodeBlock', 'GitHub Actions Workflow')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer shrink-0">
             <span>Sao chép Workflow</span>
@@ -586,7 +586,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-slate-800">File 2: Mã Google Apps Script Ghi Lịch Sử Trên Google Sheets (<code class="font-mono-code text-xs">Code.gs</code>)</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Dán vào <strong>Tiện ích mở rộng → Apps Script</strong> trên Google Sheets và đặt Trigger chạy hàng ngày lúc <strong>09:00 – 10:00</strong></p>
+            <p class="text-xs text-slate-500 mt-0.5">Dán vào <strong>Tiện ích mở rộng → Apps Script</strong> trên Google Sheets và đặt Trigger chạy hàng giờ</p>
           </div>
           <button onclick="copyCodeBlock('appsScriptCodeBlock', 'Google Apps Script')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer shrink-0">
             <span>Sao chép Script</span>
@@ -2275,12 +2275,12 @@ Samsung Galaxy S25 Ultra | 12GB/256GB | 18990000 | HHM tồn 43 máy" class="w-f
     }
 
     function getGitHubActionsTemplate() {
-      return `name: Daily Real Price Crawler (09:00 GMT+7)
+      return `name: Hourly Real Price Crawler (08:30 - 21:30 GMT+7)
 
 on:
   schedule:
-    - cron: '0 2 * * *'   # 02:00 UTC = 09:00 sáng giờ Việt Nam
-  workflow_dispatch:       # Cho phép bấm chạy thủ công trên tab Actions
+    - cron: '30 1-14 * * *' # Phút 30 mỗi giờ từ 08:30 đến 21:30 giờ Việt Nam
+  workflow_dispatch:        # Cho phép bấm chạy thủ công trên tab Actions
 
 permissions:
   contents: write
@@ -2300,7 +2300,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add prices.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: cap nhat gia that 8 chuoi $(date +'%Y-%m-%d')"
+          git diff --quiet && git diff --staged --quiet || git commit -m "chore: cap nhat gia that 8 chuoi $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push`;
     }
 
@@ -2345,7 +2345,7 @@ jobs:
           '=I' + targetRow + '-H' + targetRow,
           '=IF(H' + targetRow + '>0,(I' + targetRow + '-H' + targetRow + ')/H' + targetRow + ',0)',
           '=IF(J' + targetRow + '<0,"Giảm giá",IF(J' + targetRow + '>0,"Tăng giá","Giữ nguyên"))',
-          'Cập nhật thật 09:00'
+          'Cập nhật thật 08:30-21:30'
         ]]);
       }
     }
