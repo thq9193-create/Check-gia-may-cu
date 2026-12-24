@@ -18,8 +18,14 @@ jobs:
           node-version: '20'
       - run: node scripts/crawl-prices.mjs
       - run: |
+          if [ ! -f prices.json ]; then
+            echo "prices.json missing; skipping commit"
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add prices.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "chore: update prices"
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update prices.json"
+          git pull --rebase origin main
           git push
