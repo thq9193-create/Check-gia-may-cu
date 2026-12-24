@@ -3,203 +3,757 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>So sánh Giá Máy Cũ — Hoàng Hà Mobile</title>
+  <title>Hệ thống Theo dõi &amp; So sánh Giá Máy Cũ — Hoàng Hà Mobile</title>
   <style>
     :root {
-      --bg: #0f172a; --card: #111827; --border: #1f2937;
-      --text: #e5e7eb; --muted: #9ca3af; --accent: #38bdf8;
-      --warn: #f59e0b; --good: #22c55e; --bad: #ef4444;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263244;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --good: #22c55e;
+      --good-soft: rgba(34, 197, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --bad: #ef4444;
+      --bad-soft: rgba(239, 68, 68, 0.14);
+      --hh: #10b981;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg); color: var(--text); padding: 20px;
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 20px;
     }
-    .wrap { max-width: 1360px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    .wrap { max-width: 1440px; margin: 0 auto; }
+
+    /* Header */
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      justify-content: space-between; align-items: flex-start;
+      margin-bottom: 18px;
+    }
+    .brand h1 { margin: 0 0 4px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+    .meta { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--good); }
+    .dot.empty { background: var(--warn); }
+    .dot.err { background: var(--bad); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, select, input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    button { cursor: pointer; transition: 0.15s border-color, 0.15s background; }
+    button:hover { border-color: var(--accent); background: var(--surface-2); }
+    button.primary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    button.warn-btn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+    button.good-btn { background: var(--good-soft); border-color: var(--good); color: var(--good); font-weight: 600; }
+    button.sm { padding: 4px 8px; font-size: 12px; }
+
+    /* Alert banner */
+    .banner {
+      display: none;
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
       margin-bottom: 16px;
     }
-    h1 { margin: 0; font-size: 20px; }
-    .meta { color: var(--muted); font-size: 13px; }
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    button, select, input {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 8px 12px; font-size: 13px;
+    .banner.show { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    /* KPI Grid */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    button { cursor: pointer; }
-    button.active { border-color: var(--accent); color: var(--accent); }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 24px; font-weight: 700; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    /* Tabs & Filters */
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: space-between; align-items: center;
+      margin-bottom: 14px;
+    }
+    .tabs, .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tab.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .chip {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+    }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+    #searchInput { min-width: 220px; }
+
+    /* Panels & Tables */
     .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; margin-bottom: 16px; overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
     }
+    .table-scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--card); }
-    .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    .b-warn { background: rgba(245, 158, 11, .16); color: var(--warn); border: 1px solid rgba(245, 158, 11, .4); }
-    .delta-pos { color: var(--bad); font-size: 11px; }
-    .delta-neg { color: var(--good); font-size: 11px; }
-    a { color: var(--accent); text-decoration: none; }
-    .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      white-space: nowrap;
+    }
+    th {
+      background: #0f172a;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      position: sticky; top: 0; z-index: 2;
+    }
+    td.sticky-col, th.sticky-col {
+      position: sticky; left: 0; z-index: 1;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      min-width: 210px;
+    }
+    th.sticky-col { z-index: 3; background: #0f172a; }
+    tbody tr:hover td { background: rgba(30, 41, 59, 0.55); }
+    tbody tr:hover td.sticky-col { background: #162033; }
+
+    .hh-col { background: rgba(16, 185, 129, 0.05); }
+    .price-main { font-weight: 700; font-size: 13.5px; }
+    .price-min { color: var(--good); }
+    .price-empty { color: #475569; }
+    .sub-line { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .delta-pos { color: var(--bad); font-size: 11px; font-weight: 600; }
+    .delta-neg { color: var(--good); font-size: 11px; font-weight: 600; }
+    .delta-eq { color: var(--muted); font-size: 11px; }
+
+    .cell-actions { display: inline-flex; gap: 5px; margin-left: 6px; vertical-align: middle; }
+    .icon-link, .icon-btn {
+      color: var(--muted); text-decoration: none; font-size: 11px;
+      padding: 1px 4px; border-radius: 4px; border: 1px solid transparent;
+      background: transparent; cursor: pointer;
+    }
+    .icon-link:hover, .icon-btn:hover { color: var(--accent); border-color: var(--border); background: var(--surface-2); }
+
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+    }
+    .b-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .b-good { background: var(--good-soft); color: var(--good); }
+    .b-bad { background: var(--bad-soft); color: var(--bad); }
+    .b-info { background: var(--accent-soft); color: var(--accent); }
+
+    .empty-state { padding: 28px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    /* Modal */
+    dialog {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; max-width: 420px; width: 92%;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+    .modal-title { margin: 0 0 12px; font-size: 16px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .field input { width: 100%; }
+    .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <div>
-        <h1>Theo dõi Giá Bán Máy Cũ (08:30–21:30 GMT+7)</h1>
-        <div class="meta" id="metaLine">Đang tải prices.json...</div>
+    <div class="topbar">
+      <div class="brand">
+        <h1>Theo dõi &amp; So sánh Giá Máy Cũ — Hoàng Hà Mobile</h1>
+        <div class="meta">
+          <span class="dot" id="statusDot"></span>
+          <span id="metaLine">Đang tải dữ liệu từ prices.json...</span>
+        </div>
       </div>
-      <div class="controls">
-        <button id="tabCompare" class="active">So sánh bán lẻ (tách grade)</button>
-        <button id="tabReview">Chờ duyệt Cách A (<span id="reviewCount">0</span>)</button>
+      <div class="actions">
         <button id="btnReload">Tải lại</button>
+        <button id="btnExportCsv">Xuất CSV</button>
+        <button id="btnDownloadJson">Tải prices.json</button>
       </div>
-    </header>
+    </div>
 
-    <div class="controls">
-      <select id="gradeFilter">
-        <option value="cu_dep_99">Grade: cu_dep_99 (99% / Cũ đẹp)</option>
-        <option value="cu_tbh">Grade: cu_tbh (Trả bảo hành)</option>
-        <option value="cu_tray_xuoc">Grade: cu_tray_xuoc (Trầy xước)</option>
-        <option value="demo">Grade: demo (Trưng bày)</option>
-      </select>
-      <input id="searchInput" placeholder="Lọc model (vd: 16 Pro Max, S25 Ultra)..." />
+    <div class="banner" id="emptyBanner">
+      <span id="emptyBannerText"></span>
+      <button class="sm warn-btn" id="btnDismissBanner">Ẩn thông báo</button>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Độ phủ dữ liệu live</div>
+        <div class="kpi-val" id="kpiCoverage">—</div>
+        <div class="kpi-sub" id="kpiCoverageSub">Theo grade đang chọn</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Vị thế Hoàng Hà Mobile</div>
+        <div class="kpi-val" id="kpiPosition">—</div>
+        <div class="kpi-sub" id="kpiPositionSub">So với đối thủ cùng grade</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Chênh lệch lớn nhất</div>
+        <div class="kpi-val" id="kpiMaxSpread">—</div>
+        <div class="kpi-sub" id="kpiMaxSpreadSub">Đối thủ vs Hoàng Hà Mobile</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Chờ duyệt Cách A (≥ 1,5tr)</div>
+        <div class="kpi-val" id="kpiPending">0</div>
+        <div class="kpi-sub">Khóa an toàn, không tự ghi đè</div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs">
+        <button class="tab active" id="tabCompare">So sánh 8 chuỗi</button>
+        <button class="tab" id="tabHistory">Lịch sử biến động (<span id="historyCount">0</span>)</button>
+        <button class="tab" id="tabReview">Chờ duyệt Cách A (<span id="reviewCount">0</span>)</button>
+      </div>
+      <div class="filters">
+        <span class="chip active" data-brand="all">Tất cả hãng</span>
+        <span class="chip" data-brand="iphone">Apple</span>
+        <span class="chip" data-brand="samsung">Samsung</span>
+        <select id="gradeFilter" title="Chọn phân loại máy">
+          <option value="cu_dep_99">Grade: cu_dep_99 (99% / Cũ đẹp)</option>
+          <option value="cu_tbh">Grade: cu_tbh (Trả bảo hành)</option>
+          <option value="cu_tray_xuoc">Grade: cu_tray_xuoc (Trầy xước)</option>
+          <option value="demo">Grade: demo (Trưng bày)</option>
+        </select>
+        <select id="statusFilter" title="Lọc theo trạng thái giá">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="has_price">Chỉ dòng đã có giá</option>
+          <option value="missing">Chỉ dòng đang trống</option>
+        </select>
+        <input id="searchInput" placeholder="Tìm model (16 Pro Max, S25 Ultra...)" />
+      </div>
     </div>
 
     <section class="panel" id="sectionCompare">
-      <table id="compareTable"></table>
+      <div class="table-scroll">
+        <table id="compareTable"></table>
+      </div>
+    </section>
+
+    <section class="panel" id="sectionHistory" style="display:none;">
+      <div class="table-scroll">
+        <table id="historyTable"></table>
+      </div>
     </section>
 
     <section class="panel" id="sectionReview" style="display:none;">
-      <div id="reviewList"></div>
+      <div class="table-scroll" id="reviewContainer"></div>
     </section>
   </div>
 
+  <dialog id="editDialog">
+    <h3 class="modal-title" id="editTitle">Cập nhật giá thủ công</h3>
+    <div class="field">
+      <label for="editPriceInput">Giá bán (VNĐ, để trống để xóa giá ô này)</label>
+      <input id="editPriceInput" type="number" step="10000" min="0" placeholder="Ví dụ: 22490000" />
+    </div>
+    <div class="field">
+      <label for="editUrlInput">Link đối chứng sản phẩm</label>
+      <input id="editUrlInput" type="url" placeholder="https://..." />
+    </div>
+    <div class="meta">Lưu cục bộ trên trình duyệt — bấm <strong>Tải prices.json</strong> để commit lên GitHub.</div>
+    <div class="modal-foot">
+      <button id="btnCancelEdit">Hủy</button>
+      <button class="primary" id="btnSaveEdit">Lưu thay đổi</button>
+    </div>
+  </dialog>
+
   <script>
     const RETAILERS = [
-      ['hoanghamobile', 'Hoàng Hà'],
-      ['cellphones', 'CellphoneS'],
-      ['fptshop', 'FPT Shop'],
-      ['tgdd', 'TGDĐ'],
-      ['minhtuan', 'Minh Tuấn'],
-      ['clickbuy', 'Clickbuy'],
-      ['didongviet', 'Di Động Việt'],
-      ['oneway', 'Oneway']
+      { key: 'hoanghamobile', label: 'Hoàng Hà',    search: (q) => `https://hoanghamobile.com/tim-kiem?kwd=${encodeURIComponent(q)}` },
+      { key: 'cellphones',    label: 'CellphoneS',  search: (q) => `https://cellphones.com.vn/catalogsearch/result?q=${encodeURIComponent(q + ' cũ')}` },
+      { key: 'fptshop',       label: 'FPT Shop',    search: (q) => `https://fptshop.com.vn/tim-kiem?s=${encodeURIComponent(q)}` },
+      { key: 'tgdd',          label: 'TGDĐ',        search: (q) => `https://www.thegioididong.com/tim-kiem?key=${encodeURIComponent(q)}` },
+      { key: 'minhtuan',      label: 'Minh Tuấn',   search: (q) => `https://minhtuanmobile.com/tim-kiem/?k=${encodeURIComponent(q)}` },
+      { key: 'clickbuy',      label: 'Clickbuy',    search: (q) => `https://clickbuy.com.vn/tim-kiem?key=${encodeURIComponent(q)}` },
+      { key: 'didongviet',    label: 'Di Động Việt',search: (q) => `https://didongviet.vn/search?q=${encodeURIComponent(q + ' cũ')}` },
+      { key: 'oneway',        label: 'Oneway',      search: (q) => `https://onewaymobile.vn/tim-kiem/${encodeURIComponent(q)}.html` }
     ];
 
+    const RETAILER_MAP = Object.fromEntries(RETAILERS.map((r) => [r.key, r]));
+
     let DB = null;
+    let activeBrand = 'all';
+    let hasLocalEdits = false;
+    let editTarget = null;
 
-    const fmtVnd = (n) => (typeof n === 'number' && Number.isFinite(n))
-      ? (n / 1_000_000).toFixed(2).replace('.', ',') + 'tr'
-      : '—';
+    const $ = (id) => document.getElementById(id);
 
-    const fmtFullVnd = (n) => (typeof n === 'number' && Number.isFinite(n))
-      ? n.toLocaleString('vi-VN') + 'đ'
-      : '—';
-
-    function setTab(name) {
-      tabCompare.classList.toggle('active', name === 'compare');
-      tabReview.classList.toggle('active', name === 'review');
-      sectionCompare.style.display = name === 'compare' ? '' : 'none';
-      sectionReview.style.display = name === 'review' ? '' : 'none';
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    tabCompare.onclick = () => setTab('compare');
-    tabReview.onclick = () => setTab('review');
-    btnReload.onclick = () => loadPrices(true);
-    gradeFilter.onchange = renderAll;
-    searchInput.oninput = renderAll;
+    function fmtTr(n) {
+      return (typeof n === 'number' && Number.isFinite(n))
+        ? (n / 1_000_000).toFixed(2).replace('.', ',') + 'tr'
+        : '—';
+    }
+
+    function fmtVnd(n) {
+      return (typeof n === 'number' && Number.isFinite(n))
+        ? n.toLocaleString('vi-VN') + 'đ'
+        : '—';
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false });
+    }
+
+    function getSlot(item, retailerKey, grade) {
+      const r = item?.retailers?.[retailerKey];
+      if (!r) return null;
+      if (r[grade] && typeof r[grade] === 'object') return r[grade];
+      // Tương thích ngược nếu bản cũ lưu phẳng theo retailer
+      if (typeof r.price === 'number' && (!r.grade || r.grade === grade)) return r;
+      return null;
+    }
+
+    function setTab(tab) {
+      $('tabCompare').classList.toggle('active', tab === 'compare');
+      $('tabHistory').classList.toggle('active', tab === 'history');
+      $('tabReview').classList.toggle('active', tab === 'review');
+      $('sectionCompare').style.display = tab === 'compare' ? '' : 'none';
+      $('sectionHistory').style.display = tab === 'history' ? '' : 'none';
+      $('sectionReview').style.display = tab === 'review' ? '' : 'none';
+    }
+
+    $('tabCompare').onclick = () => setTab('compare');
+    $('tabHistory').onclick = () => setTab('history');
+    $('tabReview').onclick = () => setTab('review');
+    $('btnReload').onclick = () => loadPrices(true);
+    $('gradeFilter').onchange = renderAll;
+    $('statusFilter').onchange = renderAll;
+    $('searchInput').oninput = renderAll;
+    $('btnDismissBanner').onclick = () => $('emptyBanner').classList.remove('show');
+
+    document.querySelectorAll('.chip[data-brand]').forEach((el) => {
+      el.onclick = () => {
+        document.querySelectorAll('.chip[data-brand]').forEach((c) => c.classList.remove('active'));
+        el.classList.add('active');
+        activeBrand = el.dataset.brand;
+        renderAll();
+      };
+    });
 
     function getFilteredItems() {
-      const q = (searchInput.value || '').trim().toLowerCase();
-      return (DB?.items || []).filter((it) =>
-        !q || `${it.model} ${it.storage}`.toLowerCase().includes(q)
-      );
+      const q = ($('searchInput').value || '').trim().toLowerCase();
+      const grade = $('gradeFilter').value;
+      const status = $('statusFilter').value;
+
+      return (DB?.items || []).filter((it) => {
+        if (activeBrand !== 'all' && (it.segment || '').toLowerCase() !== activeBrand) return false;
+        if (q && !`${it.model} ${it.storage}`.toLowerCase().includes(q)) return false;
+
+        const hasAny = RETAILERS.some((r) => typeof getSlot(it, r.key, grade)?.price === 'number');
+        if (status === 'has_price' && !hasAny) return false;
+        if (status === 'missing' && hasAny) return false;
+        return true;
+      });
+    }
+
+    function renderKpis() {
+      const grade = $('gradeFilter').value;
+      const items = DB?.items || [];
+      let filledCells = 0;
+      const totalCells = items.length * RETAILERS.length;
+      let hhCheapest = 0;
+      let hhCompared = 0;
+      let maxSpread = null;
+      let pendingCount = 0;
+      let historyCount = 0;
+
+      for (const it of items) {
+        pendingCount += (it.pending_review || []).filter((p) => p.status === 'pending_approval').length;
+        historyCount += (it.history || []).length;
+
+        const hhPrice = getSlot(it, 'hoanghamobile', grade)?.price;
+        const compPrices = [];
+
+        for (const r of RETAILERS) {
+          const p = getSlot(it, r.key, grade)?.price;
+          if (typeof p === 'number') {
+            filledCells++;
+            if (r.key !== 'hoanghamobile') compPrices.push({ retailer: r.label, price: p });
+          }
+        }
+
+        if (typeof hhPrice === 'number' && compPrices.length > 0) {
+          hhCompared++;
+          const minComp = Math.min(...compPrices.map((c) => c.price));
+          if (hhPrice <= minComp) hhCheapest++;
+
+          for (const c of compPrices) {
+            const diff = c.price - hhPrice;
+            if (!maxSpread || Math.abs(diff) > Math.abs(maxSpread.diff)) {
+              maxSpread = { diff, model: `${it.model} ${it.storage}`, retailer: c.retailer };
+            }
+          }
+        }
+      }
+
+      $('kpiCoverage').textContent = `${filledCells} / ${totalCells}`;
+      $('kpiCoverageSub').textContent = `${items.length} model · grade ${grade}`;
+
+      $('kpiPosition').textContent = hhCompared ? `${hhCheapest}/${hhCompared} rẻ nhất` : 'Chưa đủ dữ liệu';
+      $('kpiPositionSub').textContent = hhCompared
+        ? 'Số model Hoàng Hà bằng hoặc thấp hơn đối thủ'
+        : 'Cần có giá Hoàng Hà và ít nhất 1 đối thủ';
+
+      if (maxSpread) {
+        const sign = maxSpread.diff > 0 ? '+' : '';
+        $('kpiMaxSpread').textContent = `${sign}${(maxSpread.diff / 1_000_000).toFixed(2).replace('.', ',')}tr`;
+        $('kpiMaxSpreadSub').textContent = `${maxSpread.retailer} — ${maxSpread.model}`;
+      } else {
+        $('kpiMaxSpread').textContent = '—';
+        $('kpiMaxSpreadSub').textContent = 'Chưa có cặp giá để tính chênh lệch';
+      }
+
+      $('kpiPending').textContent = String(pendingCount);
+      $('reviewCount').textContent = String(pendingCount);
+      $('historyCount').textContent = String(historyCount);
+
+      const dot = $('statusDot');
+      if (filledCells === 0) {
+        dot.className = 'dot empty';
+        $('emptyBannerText').innerHTML =
+          `<strong>Chưa có giá live nào cho grade <code>${esc(grade)}</code> trong prices.json.</strong> ` +
+          `Kiểm tra log GitHub Actions (<em>Hourly Price Crawler</em>) để xem chuỗi nào bị chặn WAF/JS, hoặc bấm <strong>↗</strong> để đối chứng trực tiếp / bấm <strong>✎</strong> nhập tay và tải file <code>prices.json</code>.`;
+        $('emptyBanner').classList.add('show');
+      } else {
+        dot.className = 'dot';
+        $('emptyBanner').classList.remove('show');
+      }
     }
 
     function renderCompare() {
-      const grade = gradeFilter.value;
+      const grade = $('gradeFilter').value;
       const items = getFilteredItems();
-      const head = `<thead><tr>
-        <th>Model</th>
-        ${RETAILERS.map(([, label]) => `<th>${label}</th>`).join('')}
+
+      const thead = `<thead><tr>
+        <th class="sticky-col">Model &amp; Dung lượng</th>
+        ${RETAILERS.map((r) => `<th class="${r.key === 'hoanghamobile' ? 'hh-col' : ''}">${esc(r.label)}</th>`).join('')}
       </tr></thead>`;
 
-      const rows = items.map((it) => {
-        const hhPrice = typeof it.retailers?.hoanghamobile?.[grade]?.price === 'number'
-          ? it.retailers.hoanghamobile[grade].price
-          : null;
+      const tbodyRows = items.map((it) => {
+        const hhPrice = getSlot(it, 'hoanghamobile', grade)?.price ?? null;
+        const validPrices = RETAILERS
+          .map((r) => getSlot(it, r.key, grade)?.price)
+          .filter((p) => typeof p === 'number');
+        const minPrice = validPrices.length ? Math.min(...validPrices) : null;
 
-        const cells = RETAILERS.map(([key]) => {
-          const slot = it.retailers?.[key]?.[grade];
+        const cells = RETAILERS.map((r) => {
+          const slot = getSlot(it, r.key, grade);
           const pendingCnt = (it.pending_review || []).filter(
-            (p) => p.retailer === key && p.grade === grade && p.status === 'pending_approval'
+            (p) => p.retailer === r.key && p.grade === grade && p.status === 'pending_approval'
           ).length;
 
+          const verifyUrl = slot?.url || r.search(`${it.model} ${it.storage}`);
+          const actionsHtml = `<span class="cell-actions">
+            <a class="icon-link" href="${esc(verifyUrl)}" target="_blank" rel="noopener" title="Mở web ${esc(r.label)} đối chứng">↗</a>
+            <button class="icon-btn" data-edit-id="${esc(it.id)}" data-edit-retailer="${esc(r.key)}" title="Sửa giá tay">✎</button>
+          </span>`;
+
+          const tdCls = r.key === 'hoanghamobile' ? 'hh-col' : '';
+
           if (!slot || typeof slot.price !== 'number') {
-            return pendingCnt
-              ? `<td>— <span class="badge b-warn">Chờ duyệt ${pendingCnt}</span></td>`
-              : '<td>—</td>';
+            const pendBadge = pendingCnt ? ` <span class="badge b-warn">Chờ duyệt ${pendingCnt}</span>` : '';
+            return `<td class="${tdCls}"><span class="price-empty">—</span>${actionsHtml}${pendBadge}</td>`;
           }
 
+          const isMin = minPrice !== null && slot.price === minPrice;
           let diffHtml = '';
-          if (key !== 'hoanghamobile' && hhPrice !== null) {
+          if (r.key !== 'hoanghamobile' && typeof hhPrice === 'number') {
             const diff = slot.price - hhPrice;
-            const sign = diff > 0 ? '+' : '';
-            const cls = diff > 0 ? 'delta-pos' : 'delta-neg';
-            diffHtml = `<div class="${cls}">${sign}${(diff / 1_000_000).toFixed(2).replace('.', ',')}tr</div>`;
+            if (diff === 0) diffHtml = `<div class="delta-eq">Bằng HH</div>`;
+            else {
+              const sign = diff > 0 ? '+' : '';
+              const cls = diff > 0 ? 'delta-pos' : 'delta-neg';
+              diffHtml = `<div class="${cls}">${sign}${(diff / 1_000_000).toFixed(2).replace('.', ',')}tr</div>`;
+            }
           }
 
-          const linkHtml = slot.url ? ` <a href="${slot.url}" target="_blank" rel="noopener">↗</a>` : '';
-          const warnHtml = pendingCnt ? ` <span class="badge b-warn">⚠️ ${pendingCnt}</span>` : '';
-          return `<td><strong>${fmtVnd(slot.price)}</strong>${linkHtml}${warnHtml}${diffHtml}</td>`;
-        });
+          const pendBadge = pendingCnt ? `<div><span class="badge b-warn">⚠️ Chờ duyệt ${pendingCnt}</span></div>` : '';
+          return `<td class="${tdCls}">
+            <div><span class="price-main ${isMin ? 'price-min' : ''}">${fmtTr(slot.price)}</span>${actionsHtml}</div>
+            ${diffHtml}
+            ${pendBadge}
+          </td>`;
+        }).join('');
 
-        return `<tr><td><strong>${it.model}</strong><div class="meta">${it.storage} · ${grade}</div></td>${cells.join('')}</tr>`;
+        return `<tr>
+          <td class="sticky-col">
+            <strong>${esc(it.model)}</strong>
+            <div class="sub-line">${esc(it.storage)} · <span class="badge b-info">${esc(grade)}</span></div>
+          </td>
+          ${cells}
+        </tr>`;
       }).join('');
 
-      compareTable.innerHTML = head + `<tbody>${rows || '<tr><td colspan="9" class="empty">Không có dữ liệu</td></tr>'}</tbody>`;
+      $('compareTable').innerHTML = thead + `<tbody>${
+        tbodyRows || '<tr><td colspan="9" class="empty-state">Không có model nào khớp bộ lọc hiện tại.</td></tr>'
+      }</tbody>`;
+
+      $('compareTable').querySelectorAll('button[data-edit-id]').forEach((btn) => {
+        btn.onclick = () => openEditModal(btn.dataset.editId, btn.dataset.editRetailer);
+      });
+    }
+
+    function renderHistory() {
+      const rows = [];
+      for (const it of DB?.items || []) {
+        for (const h of it.history || []) {
+          rows.push({ model: `${it.model} ${it.storage}`, ...h });
+        }
+      }
+      rows.sort((a, b) => new Date(b.ts || 0) - new Date(a.ts || 0));
+
+      const thead = `<thead><tr>
+        <th>Thời điểm (GMT+7)</th><th>Model</th><th>Chuỗi</th><th>Grade</th>
+        <th>Giá cũ</th><th>Giá mới</th><th>Biến động</th><th>Trạng thái</th>
+      </tr></thead>`;
+
+      const body = rows.map((h) => {
+        const sign = h.delta > 0 ? '+' : '';
+        const cls = h.delta > 0 ? 'delta-pos' : (h.delta < 0 ? 'delta-neg' : 'delta-eq');
+        return `<tr>
+          <td>${esc(fmtTime(h.ts))}</td>
+          <td><strong>${esc(h.model)}</strong></td>
+          <td>${esc(RETAILER_MAP[h.retailer]?.label || h.retailer)}</td>
+          <td><span class="badge b-info">${esc(h.grade)}</span></td>
+          <td>${fmtVnd(h.old_price)}</td>
+          <td><strong>${fmtVnd(h.new_price)}</strong></td>
+          <td class="${cls}">${sign}${fmtVnd(h.delta)}</td>
+          <td><span class="badge b-good">${esc(h.flag || 'updated')}</span></td>
+        </tr>`;
+      }).join('');
+
+      $('historyTable').innerHTML = thead + `<tbody>${
+        body || '<tr><td colspan="8" class="empty-state">Chưa ghi nhận lần đổi giá nào trong history của prices.json.</td></tr>'
+      }</tbody>`;
     }
 
     function renderReview() {
       const pending = [];
       for (const it of DB?.items || []) {
-        for (const p of it.pending_review || []) {
+        (it.pending_review || []).forEach((p, idx) => {
           if (p.status === 'pending_approval') {
-            pending.push({ model: `${it.model} ${it.storage}`, ...p });
+            pending.push({ itemId: it.id, model: `${it.model} ${it.storage}`, idx, ...p });
           }
-        }
+        });
       }
-      reviewCount.textContent = String(pending.length);
 
       if (!pending.length) {
-        reviewList.innerHTML = '<div class="empty">Không có bản ghi nào lệch ≥ 1,5tr đang chờ duyệt (Cách A).</div>';
+        $('reviewContainer').innerHTML = '<div class="empty-state">Không có bản ghi nào lệch ≥ 1,5tr đang chờ duyệt (chính sách Cách A).</div>';
         return;
       }
 
-      reviewList.innerHTML = `<table><thead><tr>
-        <th>Model</th><th>Chuỗi</th><th>Grade</th><th>Giá đang giữ</th><th>Giá đề xuất</th><th>Chênh lệch</th><th>Thời điểm</th>
-      </tr></thead><tbody>${
-        pending.map((p) => `<tr>
-          <td>${p.model}</td>
-          <td>${p.retailer}</td>
-          <td>${p.grade}</td>
-          <td>${fmtFullVnd(p.current_price)}</td>
-          <td><span class="badge b-warn">${fmtFullVnd(p.candidate_price)}</span></td>
-          <td>${p.delta > 0 ? '+' : ''}${fmtFullVnd(p.delta)}</td>
-          <td>${p.ts || ''}</td>
-        </tr>`).join('')
-      }</tbody></table>`;
+      const rows = pending.map((p) => {
+        const sign = p.delta > 0 ? '+' : '';
+        const link = p.url ? `<a class="icon-link" href="${esc(p.url)}" target="_blank" rel="noopener">↗ Nguồn</a>` : '';
+        return `<tr>
+          <td><strong>${esc(p.model)}</strong></td>
+          <td>${esc(RETAILER_MAP[p.retailer]?.label || p.retailer)}</td>
+          <td><span class="badge b-info">${esc(p.grade)}</span></td>
+          <td>${fmtVnd(p.current_price)}</td>
+          <td><span class="badge b-warn">${fmtVnd(p.candidate_price)}</span></td>
+          <td class="${p.delta > 0 ? 'delta-pos' : 'delta-neg'}">${sign}${fmtVnd(p.delta)}</td>
+          <td>${esc(fmtTime(p.ts))} ${link}</td>
+          <td>
+            <button class="sm good-btn" data-approve="${esc(p.itemId)}|${p.idx}">Duyệt</button>
+            <button class="sm" data-reject="${esc(p.itemId)}|${p.idx}">Bỏ qua</button>
+          </td>
+        </tr>`;
+      }).join('');
+
+      $('reviewContainer').innerHTML = `<table><thead><tr>
+        <th>Model</th><th>Chuỗi</th><th>Grade</th><th>Giá đang giữ</th>
+        <th>Giá mới phát hiện</th><th>Chênh lệch</th><th>Thời điểm</th><th>Thao tác</th>
+      </tr></thead><tbody>${rows}</tbody></table>`;
+
+      $('reviewContainer').querySelectorAll('button[data-approve]').forEach((b) => {
+        b.onclick = () => resolvePending(b.dataset.approve, true);
+      });
+      $('reviewContainer').querySelectorAll('button[data-reject]').forEach((b) => {
+        b.onclick = () => resolvePending(b.dataset.reject, false);
+      });
     }
+
+    function resolvePending(token, approve) {
+      const [itemId, idxStr] = token.split('|');
+      const idx = Number(idxStr);
+      const item = (DB?.items || []).find((i) => i.id === itemId);
+      const rec = item?.pending_review?.[idx];
+      if (!rec) return;
+
+      const nowIso = new Date().toISOString();
+      if (approve) {
+        item.retailers ??= {};
+        item.retailers[rec.retailer] ??= {};
+        item.retailers[rec.retailer][rec.grade] = {
+          price: rec.candidate_price,
+          grade: rec.grade,
+          status: 'verified_manual',
+          url: rec.url || '',
+          fetched_at: nowIso
+        };
+        item.history ??= [];
+        item.history.push({
+          ts: nowIso,
+          retailer: rec.retailer,
+          grade: rec.grade,
+          old_price: rec.current_price,
+          new_price: rec.candidate_price,
+          delta: rec.delta,
+          flag: 'approved_policy_A'
+        });
+        rec.status = 'approved';
+      } else {
+        rec.status = 'rejected';
+      }
+      markDirty();
+      renderAll();
+    }
+
+    function openEditModal(itemId, retailerKey) {
+      const grade = $('gradeFilter').value;
+      const item = (DB?.items || []).find((i) => i.id === itemId);
+      if (!item) return;
+      const slot = getSlot(item, retailerKey, grade);
+      editTarget = { itemId, retailerKey, grade };
+
+      $('editTitle').textContent = `${item.model} ${item.storage} — ${RETAILER_MAP[retailerKey]?.label} (${grade})`;
+      $('editPriceInput').value = typeof slot?.price === 'number' ? String(slot.price) : '';
+      $('editUrlInput').value = slot?.url || '';
+      $('editDialog').showModal();
+    }
+
+    $('btnCancelEdit').onclick = () => $('editDialog').close();
+    $('btnSaveEdit').onclick = () => {
+      if (!editTarget || !DB) return;
+      const { itemId, retailerKey, grade } = editTarget;
+      const item = DB.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      const rawPrice = $('editPriceInput').value.trim();
+      const url = $('editUrlInput').value.trim();
+      const nowIso = new Date().toISOString();
+
+      item.retailers ??= {};
+      item.retailers[retailerKey] ??= {};
+
+      if (!rawPrice) {
+        delete item.retailers[retailerKey][grade];
+      } else {
+        const newPrice = Number(rawPrice);
+        if (!Number.isFinite(newPrice) || newPrice <= 0) return;
+        const prevPrice = item.retailers[retailerKey][grade]?.price ?? null;
+        if (prevPrice !== newPrice) {
+          item.history ??= [];
+          item.history.push({
+            ts: nowIso,
+            retailer: retailerKey,
+            grade,
+            old_price: prevPrice,
+            new_price: newPrice,
+            delta: prevPrice ? newPrice - prevPrice : 0,
+            flag: 'manual_edit'
+          });
+        }
+        item.retailers[retailerKey][grade] = {
+          price: newPrice,
+          grade,
+          status: 'verified_manual',
+          url,
+          fetched_at: nowIso
+        };
+      }
+
+      DB.meta.updated_at_gmt7 = nowIso;
+      markDirty();
+      $('editDialog').close();
+      renderAll();
+    };
+
+    function markDirty() {
+      hasLocalEdits = true;
+      $('btnDownloadJson').classList.add('warn-btn');
+      $('btnDownloadJson').textContent = 'Tải prices.json (có sửa tay)';
+    }
+
+    $('btnDownloadJson').onclick = () => {
+      if (!DB) return;
+      const blob = new Blob([JSON.stringify(DB, null, 2) + '\n'], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'prices.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+
+    $('btnExportCsv').onclick = () => {
+      if (!DB) return;
+      const grade = $('gradeFilter').value;
+      const headers = ['Model', 'Dung luong', 'Grade', ...RETAILERS.map((r) => r.label)];
+      const lines = [headers.join(';')];
+      for (const it of getFilteredItems()) {
+        const vals = [
+          it.model,
+          it.storage,
+          grade,
+          ...RETAILERS.map((r) => getSlot(it, r.key, grade)?.price ?? '')
+        ];
+        lines.push(vals.join(';'));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `gia-may-cu-${grade}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
 
     function renderAll() {
       if (!DB) return;
-      const updated = DB.meta?.updated_at_gmt7 || 'chưa rõ';
-      const policy = DB.meta?.approval_policy || 'policy_A_lock_over_1.5m';
-      metaLine.textContent = `Cập nhật: ${updated} · Chính sách: ${policy} · Lịch: 08:30–21:30 GMT+7`;
+      const updated = fmtTime(DB.meta?.updated_at_gmt7);
+      const editNote = hasLocalEdits ? ' · Đang có chỉnh sửa cục bộ chưa commit' : '';
+      $('metaLine').textContent = `Cập nhật: ${updated} · Lịch: 08:30–21:30 GMT+7 · Chính sách: Cách A (khóa ≥ 1,5tr)${editNote}`;
+      renderKpis();
       renderCompare();
+      renderHistory();
       renderReview();
     }
 
@@ -208,9 +762,13 @@
         const res = await fetch(`./prices.json?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         DB = await res.json();
+        hasLocalEdits = false;
+        $('btnDownloadJson').classList.remove('warn-btn');
+        $('btnDownloadJson').textContent = 'Tải prices.json';
         renderAll();
       } catch (err) {
-        metaLine.textContent = `Không tải được prices.json (${err.message}).`;
+        $('statusDot').className = 'dot err';
+        $('metaLine').textContent = `Không tải được prices.json (${err.message}).`;
         if (manual) console.error(err);
       }
     }
