@@ -13,17 +13,6 @@ const PRICE_BOUNDS = {
   'galaxy-s25-ultra-256gb': { min: 16_000_000, max: 27_000_000 }
 };
 
-// Mốc giá thu cũ chuẩn Hoàng Hà Mobile (Sheet Điện Thoại - CPHOANGHA, hiệu lực 16/12/2026)
-const HH_TRADE_IN_BASELINE = {
-  'iphone-16-pro-max-256gb': { fullbox: 17_325_000, loai_1: 16_500_000, loai_2: 15_500_000, loai_3: 14_500_000, loai_4: 13_500_000 },
-  'iphone-15-pro-max-256gb': { fullbox: 14_700_000, loai_1: 14_000_000, loai_2: 13_000_000, loai_3: 12_000_000, loai_4: 11_000_000 },
-  'iphone-15-128gb':         { fullbox:  8_925_000, loai_1:  8_500_000, loai_2:  7_700_000, loai_3:  6_900_000, loai_4:  6_100_000 },
-  'iphone-14-pro-max-128gb': { fullbox: 11_025_000, loai_1: 10_500_000, loai_2:  9_500_000, loai_3:  8_500_000, loai_4:  7_500_000 },
-  'iphone-13-128gb':         { fullbox:  5_250_000, loai_1:  5_000_000, loai_2:  4_400_000, loai_3:  3_400_000, loai_4:  2_400_000 },
-  'galaxy-s24-ultra-256gb':  { fullbox: 10_500_000, loai_1: 10_000_000, loai_2:  9_000_000, loai_3:  8_000_000, loai_4:  7_000_000 },
-  'galaxy-s25-ultra-256gb':  { fullbox: 13_650_000, loai_1: 13_000_000, loai_2: 12_000_000, loai_3: 11_000_000, loai_4: 10_000_000 }
-};
-
 const BLOCK_KEYWORDS = [
   'trả trước', 'thu cũ', 'đổi mới', 'bảng giá thu', 'máy mới', 'nguyên seal', 'đặt cọc'
 ];
@@ -49,8 +38,7 @@ export function applyPricePolicyA(item, retailer, grade, newPrice, url, nowIso) 
   item.pending_review ??= [];
   item.history ??= [];
 
-  const currentSlot = item.retailers[retailer][grade];
-  const prevPrice = currentSlot?.price;
+  const prevPrice = item.retailers[retailer][grade]?.price;
 
   if (typeof prevPrice === 'number' && prevPrice > 0) {
     const delta = newPrice - prevPrice;
@@ -104,14 +92,6 @@ function createInitialItems() {
     ...m,
     retailers: {},
     pending_review: [],
-    trade_in: {
-      hoanghamobile: {
-        effective_date: '2026-12-16',
-        source: 'CPHOANGHA',
-        ...HH_TRADE_IN_BASELINE[m.id]
-      },
-      competitors: {}
-    },
     history: []
   }));
 }
@@ -142,17 +122,15 @@ async function main() {
   db.meta.approval_policy = 'policy_A_lock_over_1.5m';
 
   for (const item of db.items) {
-    item.trade_in ??= { hoanghamobile: {}, competitors: {} };
-    item.trade_in.hoanghamobile = {
-      effective_date: '2026-12-16',
-      source: 'CPHOANGHA',
-      ...HH_TRADE_IN_BASELINE[item.id]
-    };
+    delete item.trade_in;
+    item.retailers ??= {};
+    item.pending_review ??= [];
+    item.history ??= [];
   }
 
-  // Điểm gắn parser từng chuỗi (Neon cập nhật hàm fetch/parse tại đây và gọi applyPricePolicyA)
+  // Neon gắn hàm cào/parse từng chuỗi tại đây và gọi applyPricePolicyA(...)
   await fs.writeFile(PRICES_PATH, JSON.stringify(db, null, 2) + '\n', 'utf8');
-  console.log(`Updated ${PRICES_PATH} (${db.items.length} models, Policy A active).`);
+  console.log(`Updated ${PRICES_PATH} (${db.items.length} models, retail only).`);
 }
 
 main().catch((err) => {
