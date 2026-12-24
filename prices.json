@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at_gmt7": "2026-12-24T06:59:56.851Z",
+    "updated_at_gmt7": "2026-12-24T07:09:09.495Z",
     "schedule": "30 1-14 * * *",
     "timezone": "Asia/Bangkok",
     "baseline_retailer": "hoanghamobile",
@@ -15,18 +15,6 @@
       "segment": "iphone",
       "retailers": {},
       "pending_review": [],
-      "trade_in": {
-        "hoanghamobile": {
-          "effective_date": "2026-12-16",
-          "source": "CPHOANGHA",
-          "fullbox": 17325000,
-          "loai_1": 16500000,
-          "loai_2": 15500000,
-          "loai_3": 14500000,
-          "loai_4": 13500000
-        },
-        "competitors": {}
-      },
       "history": []
     },
     {
@@ -36,18 +24,6 @@
       "segment": "iphone",
       "retailers": {},
       "pending_review": [],
-      "trade_in": {
-        "hoanghamobile": {
-          "effective_date": "2026-12-16",
-          "source": "CPHOANGHA",
-          "fullbox": 14700000,
-          "loai_1": 14000000,
-          "loai_2": 13000000,
-          "loai_3": 12000000,
-          "loai_4": 11000000
-        },
-        "competitors": {}
-      },
       "history": []
     },
     {
@@ -55,20 +31,18 @@
       "model": "iPhone 15",
       "storage": "128GB",
       "segment": "iphone",
-      "retailers": {},
-      "pending_review": [],
-      "trade_in": {
-        "hoanghamobile": {
-          "effective_date": "2026-12-16",
-          "source": "CPHOANGHA",
-          "fullbox": 8925000,
-          "loai_1": 8500000,
-          "loai_2": 7700000,
-          "loai_3": 6900000,
-          "loai_4": 6100000
-        },
-        "competitors": {}
+      "retailers": {
+        "didongviet": {
+          "cu_dep_99": {
+            "price": 13990000,
+            "grade": "cu_dep_99",
+            "status": "verified",
+            "url": "https://didongviet.vn/may-cu-gia-re.html",
+            "fetched_at": "2026-12-24T07:09:09.495Z"
+          }
+        }
       },
+      "pending_review": [],
       "history": []
     },
     {
@@ -78,18 +52,6 @@
       "segment": "iphone",
       "retailers": {},
       "pending_review": [],
-      "trade_in": {
-        "hoanghamobile": {
-          "effective_date": "2026-12-16",
-          "source": "CPHOANGHA",
-          "fullbox": 11025000,
-          "loai_1": 10500000,
-          "loai_2": 9500000,
-          "loai_3": 8500000,
-          "loai_4": 7500000
-        },
-        "competitors": {}
-      },
       "history": []
     },
     {
@@ -97,20 +59,18 @@
       "model": "iPhone 13",
       "storage": "128GB",
       "segment": "iphone",
-      "retailers": {},
-      "pending_review": [],
-      "trade_in": {
-        "hoanghamobile": {
-          "effective_date": "2026-12-16",
-          "source": "CPHOANGHA",
-          "fullbox": 5250000,
-          "loai_1": 5000000,
-          "loai_2": 4400000,
-          "loai_3": 3400000,
-          "loai_4": 2400000
-        },
-        "competitors": {}
+      "retailers": {
+        "didongviet": {
+          "cu_other": {
+            "price": 8590000,
+            "grade": "cu_other",
+            "status": "verified",
+            "url": "https://didongviet.vn/may-cu-gia-re.html",
+            "fetched_at": "2026-12-24T07:09:09.495Z"
+          }
+        }
       },
+      "pending_review": [],
       "history": []
     },
     {
@@ -120,18 +80,6 @@
       "segment": "samsung",
       "retailers": {},
       "pending_review": [],
-      "trade_in": {
-        "hoanghamobile": {
-          "effective_date": "2026-12-16",
-          "source": "CPHOANGHA",
-          "fullbox": 10500000,
-          "loai_1": 10000000,
-          "loai_2": 9000000,
-          "loai_3": 8000000,
-          "loai_4": 7000000
-        },
-        "competitors": {}
-      },
       "history": []
     },
     {
@@ -139,20 +87,18 @@
       "model": "Galaxy S25 Ultra",
       "storage": "256GB",
       "segment": "samsung",
-      "retailers": {},
-      "pending_review": [],
-      "trade_in": {
-        "hoanghamobile": {
-          "effective_date": "2026-12-16",
-          "source": "CPHOANGHA",
-          "fullbox": 13650000,
-          "loai_1": 13000000,
-          "loai_2": 12000000,
-          "loai_3": 11000000,
-          "loai_4": 10000000
-        },
-        "competitors": {}
+      "retailers": {
+        "clickbuy": {
+          "cu_dep_99": {
+            "price": 19490000,
+            "grade": "cu_dep_99",
+            "status": "verified",
+            "url": "https://clickbuy.com.vn/hang-cu",
+            "fetched_at": "2026-12-24T07:09:09.495Z"
+          }
+        }
       },
+      "pending_review": [],
       "history": []
     }
   ]
