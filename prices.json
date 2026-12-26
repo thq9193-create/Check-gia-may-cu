@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at_gmt7": "2026-12-25T15:54:28.246Z",
+    "updated_at_gmt7": "2026-12-26T07:35:50.584Z",
     "schedule": "30 1-14 * * *",
     "timezone": "Asia/Bangkok",
     "baseline_retailer": "hoanghamobile",
@@ -13,7 +13,17 @@
       "model": "iPhone 16 Pro Max",
       "storage": "256GB",
       "segment": "iphone",
-      "retailers": {},
+      "retailers": {
+        "didongviet": {
+          "cu_dep_99": {
+            "price": 23990000,
+            "grade": "cu_dep_99",
+            "status": "verified",
+            "url": "https://didongviet.vn/may-cu-gia-re.html",
+            "fetched_at": "2026-12-26T07:35:50.584Z"
+          }
+        }
+      },
       "pending_review": [],
       "history": []
     },
@@ -22,7 +32,17 @@
       "model": "iPhone 15 Pro Max",
       "storage": "256GB",
       "segment": "iphone",
-      "retailers": {},
+      "retailers": {
+        "didongviet": {
+          "cu_dep_99": {
+            "price": 20790000,
+            "grade": "cu_dep_99",
+            "status": "verified",
+            "url": "https://didongviet.vn/may-cu-gia-re.html",
+            "fetched_at": "2026-12-26T07:35:50.584Z"
+          }
+        }
+      },
       "pending_review": [],
       "history": []
     },
@@ -50,7 +70,17 @@
       "model": "iPhone 14 Pro Max",
       "storage": "128GB",
       "segment": "iphone",
-      "retailers": {},
+      "retailers": {
+        "didongviet": {
+          "cu_dep_99": {
+            "price": 15990000,
+            "grade": "cu_dep_99",
+            "status": "verified",
+            "url": "https://didongviet.vn/may-cu-gia-re.html",
+            "fetched_at": "2026-12-26T07:35:50.584Z"
+          }
+        }
+      },
       "pending_review": [],
       "history": []
     },
@@ -94,7 +124,7 @@
             "grade": "cu_dep_99",
             "status": "verified",
             "url": "https://clickbuy.com.vn/hang-cu",
-            "fetched_at": "2026-12-25T15:54:28.246Z"
+            "fetched_at": "2026-12-26T07:35:50.584Z"
           }
         }
       },
