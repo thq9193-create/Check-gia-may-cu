@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at_gmt7": "2026-12-26T07:35:50.584Z",
+    "updated_at_gmt7": "2026-12-26T15:03:24.042Z",
     "schedule": "30 1-14 * * *",
     "timezone": "Asia/Bangkok",
     "baseline_retailer": "hoanghamobile",
@@ -20,7 +20,7 @@
             "grade": "cu_dep_99",
             "status": "verified",
             "url": "https://didongviet.vn/may-cu-gia-re.html",
-            "fetched_at": "2026-12-26T07:35:50.584Z"
+            "fetched_at": "2026-12-26T15:03:24.042Z"
           }
         }
       },
@@ -39,7 +39,7 @@
             "grade": "cu_dep_99",
             "status": "verified",
             "url": "https://didongviet.vn/may-cu-gia-re.html",
-            "fetched_at": "2026-12-26T07:35:50.584Z"
+            "fetched_at": "2026-12-26T15:03:24.042Z"
           }
         }
       },
@@ -77,7 +77,7 @@
             "grade": "cu_dep_99",
             "status": "verified",
             "url": "https://didongviet.vn/may-cu-gia-re.html",
-            "fetched_at": "2026-12-26T07:35:50.584Z"
+            "fetched_at": "2026-12-26T15:03:24.042Z"
           }
         }
       },
@@ -124,7 +124,7 @@
             "grade": "cu_dep_99",
             "status": "verified",
             "url": "https://clickbuy.com.vn/hang-cu",
-            "fetched_at": "2026-12-26T07:35:50.584Z"
+            "fetched_at": "2026-12-26T15:03:24.042Z"
           }
         }
       },
