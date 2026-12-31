@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at_gmt7": "2026-12-31T08:16:49.385Z",
+    "updated_at_gmt7": "2026-12-31T16:37:30.960Z",
     "schedule": "30 1-14 * * *",
     "timezone": "Asia/Bangkok",
     "baseline_retailer": "hoanghamobile",
@@ -120,16 +120,26 @@
       "retailers": {
         "clickbuy": {
           "cu_dep_99": {
-            "price": 19490000,
+            "price": 19890000,
             "grade": "cu_dep_99",
             "status": "verified",
             "url": "https://clickbuy.com.vn/hang-cu",
-            "fetched_at": "2026-12-31T08:16:49.385Z"
+            "fetched_at": "2026-12-31T16:37:30.960Z"
           }
         }
       },
       "pending_review": [],
-      "history": []
+      "history": [
+        {
+          "ts": "2026-12-31T16:37:30.960Z",
+          "retailer": "clickbuy",
+          "grade": "cu_dep_99",
+          "old_price": 19490000,
+          "new_price": 19890000,
+          "delta": 400000,
+          "flag": "auto_updated"
+        }
+      ]
     }
   ]
 }
