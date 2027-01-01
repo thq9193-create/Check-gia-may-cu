@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at_gmt7": "2026-12-31T16:37:30.960Z",
+    "updated_at_gmt7": "2027-01-01T08:42:38.355Z",
     "schedule": "30 1-14 * * *",
     "timezone": "Asia/Bangkok",
     "baseline_retailer": "hoanghamobile",
@@ -35,16 +35,26 @@
       "retailers": {
         "didongviet": {
           "cu_dep_99": {
-            "price": 20790000,
+            "price": 20990000,
             "grade": "cu_dep_99",
             "status": "verified",
             "url": "https://didongviet.vn/may-cu-gia-re.html",
-            "fetched_at": "2026-12-30T16:23:22.153Z"
+            "fetched_at": "2027-01-01T08:42:38.355Z"
           }
         }
       },
       "pending_review": [],
-      "history": []
+      "history": [
+        {
+          "ts": "2027-01-01T08:42:38.355Z",
+          "retailer": "didongviet",
+          "grade": "cu_dep_99",
+          "old_price": 20790000,
+          "new_price": 20990000,
+          "delta": 200000,
+          "flag": "auto_updated"
+        }
+      ]
     },
     {
       "id": "iphone-15-128gb",
@@ -58,7 +68,7 @@
             "grade": "cu_dep_99",
             "status": "verified",
             "url": "https://didongviet.vn/may-cu-gia-re.html",
-            "fetched_at": "2026-12-25T15:54:28.246Z"
+            "fetched_at": "2027-01-01T08:42:38.355Z"
           }
         }
       },
@@ -97,6 +107,13 @@
             "status": "verified",
             "url": "https://didongviet.vn/may-cu-gia-re.html",
             "fetched_at": "2026-12-25T15:54:28.246Z"
+          },
+          "cu_dep_99": {
+            "price": 8390000,
+            "grade": "cu_dep_99",
+            "status": "verified",
+            "url": "https://didongviet.vn/may-cu-gia-re.html",
+            "fetched_at": "2027-01-01T08:42:38.355Z"
           }
         }
       },
@@ -124,7 +141,7 @@
             "grade": "cu_dep_99",
             "status": "verified",
             "url": "https://clickbuy.com.vn/hang-cu",
-            "fetched_at": "2026-12-31T16:37:30.960Z"
+            "fetched_at": "2027-01-01T08:42:38.355Z"
           }
         }
       },
